@@ -22,7 +22,7 @@ export function importPharmacyMovements(state:PharmacyState,content:string,user:
   const values=Object.fromEntries(headers.map((column,index)=>[column,rows[i][index].trim()]))
   if(!values.id)throw new Error('Informe um identificador único na coluna id.')
   if(values.id&&next.movements.some(item=>item.id===values.id)){skipped++;continue}
-  if(!['entrada','saida','descarte'].includes(values.tipo))throw new Error('Importe somente entrada, saida ou descarte. Administrações são registradas pela enfermagem.')
+  if(!['entrada','saida','descarte'].includes(values.tipo))throw new Error('Importe somente entrada, saída ou descarte. Administrações são registradas pela enfermagem.')
   const product=next.products.find(item=>item.code.toLowerCase()===values.codigo_produto.toLowerCase())
   if(!product)throw new Error('Código de produto não encontrado.')
   if(!/^\d+$/.test(values.quantidade))throw new Error('Quantidade inválida.')

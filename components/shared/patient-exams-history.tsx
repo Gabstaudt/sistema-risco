@@ -74,7 +74,7 @@ function getResultTone(exam: ExamRequest) {
 export function PatientExamsHistory({
   examRequests,
   patientsById,
-  title = 'Historico de Exames',
+  title = 'Histórico de Exames',
   description = 'Todos os exames vinculados ao paciente ou aos pacientes filtrados.',
   emptyMessage = 'Nenhum exame encontrado.',
   patientLinkBuilder,
@@ -83,7 +83,7 @@ export function PatientExamsHistory({
 }: PatientExamsHistoryProps) {
   const { users } = useAuth()
   function getUserName(userId?: string) {
-  if (!userId) return 'Nao informado'
+  if (!userId) return 'Não informado'
 
   return users.find((user) => user.id === userId)?.name || userId
 }
@@ -155,16 +155,16 @@ export function PatientExamsHistory({
                           <p className="text-sm">{formatDate(exam.solicitadoEm)}</p>
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs uppercase tracking-wide text-muted-foreground">Ultima movimentacao</p>
+                          <p className="text-xs uppercase tracking-wide text-muted-foreground">Última movimentação</p>
                           <p className="text-sm">{formatDate(getRelevantTimestamp(exam))}</p>
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs uppercase tracking-wide text-muted-foreground">Justificativa</p>
-                          <p className="break-words text-sm">{exam.justificativa || 'Nao informada'}</p>
+                          <p className="break-words text-sm">{exam.justificativa || 'Não informada'}</p>
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs uppercase tracking-wide text-muted-foreground">Referencia</p>
-                          <p className="break-words text-sm">{exam.valorReferencia || 'Nao informada'}</p>
+                          <p className="text-xs uppercase tracking-wide text-muted-foreground">Referência</p>
+                          <p className="break-words text-sm">{exam.valorReferencia || 'Não informada'}</p>
                         </div>
                       </div>
 
@@ -205,7 +205,7 @@ export function PatientExamsHistory({
                             Resultado
                           </div>
                           <p className="break-words text-sm text-muted-foreground">
-                            {exam.resultado || 'Resultado ainda nao liberado.'}
+                            {exam.resultado || 'Resultado ainda não liberado.'}
                           </p>
                         </div>
                         <div className="rounded-lg border bg-background/70 p-3">
@@ -214,7 +214,7 @@ export function PatientExamsHistory({
                             Leitura do laboratorio
                           </div>
                           <p className="break-words text-sm text-muted-foreground">
-                            {exam.labAnalysis || exam.observacoesLab || 'Sem interpretacao adicional.'}
+                            {exam.labAnalysis || exam.observacoesLab || 'Sem interpretação adicional.'}
                           </p>
                         </div>
                       </div>

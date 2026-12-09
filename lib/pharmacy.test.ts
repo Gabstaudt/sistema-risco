@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import {strict as assert} from 'node:assert'
 import {users} from './data/users'
-import {seedRegistry,upgradeWardRegistry,saveManagedUser,resolveRegistryUser,defaultProfiles} from './admin-access'
+import {seedRegistry,upgradeWardRegistry,saveManagedUser,resolveRegistryUser} from './admin-access'
 import {canAccessRoute,projectPatientForUser,hasUserPermission} from './permissions'
 import {patients} from './data/patients'
 import {prescribeMedication,administerMedication} from './lab-operations'
-import {emptyPharmacy,saveSupplier,saveProduct,saveProgram,enterStock,removeStock,separateMedication,cancelSeparation,deductAdministeredMedication,availableQuantity,productAvailable,reconcileSeparations,pharmacyDay,normalizeCnpj,type PharmacyState} from './pharmacy'
+import {emptyPharmacy,saveSupplier,saveProduct,saveProgram,enterStock,removeStock,separateMedication,cancelSeparation,deductAdministeredMedication,availableQuantity,productAvailable,reconcileSeparations,pharmacyDay,normalizeCnpj} from './pharmacy'
 import {MOVEMENT_HEADERS,parsePharmacyCsv,importPharmacyMovements,pharmacyCsv,movementRows} from './pharmacy-csv'
 import type {User,MedicationOrder} from './types'
 const admin=users.find(user=>user.role==='admin')!;const nurse=users.find(user=>user.role==='enfermaria')!;const doctor=users.find(user=>user.role==='clinico')!

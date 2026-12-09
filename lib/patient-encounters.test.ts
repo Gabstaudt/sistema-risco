@@ -8,7 +8,7 @@ test('hospital encounters stay unique when rehydrated and the current snapshot i
   const twice = hydratePatient({ ...once, status: 'aguardando_clinico', triageData: { vitalSigns: { heartRate: 88 }, notes: 'Saved triage', completedBy: 'user-2' } })
   assert.equal(twice.visitHistory?.length, original.visitHistory?.length)
   assert.equal(new Set(twice.visitHistory?.map((visit) => visit.id)).size, twice.visitHistory?.length)
-  const current = twice.visitHistory?.find((visit) => visit.id === `${twice.id}-visit-current`)!
+  const current = twice.visitHistory!.find((visit) => visit.id === `${twice.id}-visit-current`)!
   assert.equal(current.outcome, 'aguardando_clinico')
   assert.equal(current.triage?.notes, 'Saved triage')
   assert.match(current.triage?.vitalSignsSummary || '', /88/)
@@ -20,7 +20,7 @@ test('finalized mock has a discharge, completed triage, clinical assessment and 
   assert.equal(patient.status, 'concluido')
   assert.ok(patient.triageData?.completedAt)
   assert.ok(patient.clinicalEvaluation?.completedAt)
-  const current = patient.visitHistory?.find((visit) => visit.id === `${patient.id}-visit-current`)!
+  const current = patient.visitHistory!.find((visit) => visit.id === `${patient.id}-visit-current`)!
   assert.ok(Date.parse(current.dischargeAt!) > Date.parse(current.entryAt))
   assert.match(current.outcome!, /Alta/)
   assert.equal(current.clinical?.physicianName, 'user-3')

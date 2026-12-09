@@ -6,7 +6,7 @@ const seedExamTypes: ExamType[] = [
     id: 'exam-1',
     name: 'Hemograma Completo',
     category: 'Laboratorial',
-    description: 'Analise completa das celulas sanguineas',
+    description: 'Análise completa das celulas sanguineas',
     valueReference: 'Hb: 12-16 g/dL | Ht: 36-48% | Leucocitos: 4.000-11.000/mm3',
     createdBy: 'user-3',
     createdAt: '2024-01-15T08:00:00Z',
@@ -24,7 +24,7 @@ const seedExamTypes: ExamType[] = [
     id: 'exam-3',
     name: 'Creatinina',
     category: 'Laboratorial',
-    description: 'Avaliacao da funcao renal',
+    description: 'Avaliação da função renal',
     valueReference: 'Homens: 0.7-1.3 mg/dL | Mulheres: 0.6-1.1 mg/dL',
     createdBy: 'user-3',
     createdAt: '2024-01-15T08:00:00Z',
@@ -33,7 +33,7 @@ const seedExamTypes: ExamType[] = [
     id: 'exam-4',
     name: 'Coagulograma',
     category: 'Laboratorial',
-    description: 'Avaliacao do sistema de coagulacao',
+    description: 'Avaliação do sistema de coagulação',
     valueReference: 'TP: 11-13.5s | INR: 0.8-1.2 | TTPa: 25-35s',
     createdBy: 'user-3',
     createdAt: '2024-01-15T08:00:00Z',
@@ -41,15 +41,15 @@ const seedExamTypes: ExamType[] = [
   {
     id: 'exam-5',
     name: 'Eletrocardiograma (ECG)',
-    category: 'Cardiologico',
-    description: 'Registro da atividade eletrica do coracao',
-    valueReference: 'Ritmo sinusal, FC 60-100 bpm, sem alteracoes isquemicas',
+    category: 'Cardiológico',
+    description: 'Registro da atividade eletrica do coração',
+    valueReference: 'Ritmo sinusal, FC 60-100 bpm, sem alterações isquemicas',
     createdBy: 'user-3',
     createdAt: '2024-01-15T08:00:00Z',
   },
   {
     id: 'exam-6',
-    name: 'Raio-X de Torax',
+    name: 'Raio-X de Tórax',
     category: 'Imagem',
     description: 'Radiografia da regiao toracica',
     valueReference: 'Campos pulmonares livres, indice cardiotorácico normal',
@@ -59,16 +59,16 @@ const seedExamTypes: ExamType[] = [
   {
     id: 'exam-7',
     name: 'Ecocardiograma',
-    category: 'Cardiologico',
-    description: 'Ultrassonografia do coracao',
-    valueReference: 'FE >= 55% | DDVE normal | Sem alteracoes valvares',
+    category: 'Cardiológico',
+    description: 'Ultrassonografia do coração',
+    valueReference: 'FE >= 55% | DDVE normal | Sem alterações valvares',
     createdBy: 'user-3',
     createdAt: '2024-01-15T08:00:00Z',
   },
   {
     id: 'exam-8',
     name: 'Teste Ergometrico',
-    category: 'Cardiologico',
+    category: 'Cardiológico',
     description: 'Teste de esforco em esteira',
     valueReference: 'Negativo para isquemia | Boa capacidade funcional',
     createdBy: 'user-3',
@@ -76,7 +76,7 @@ const seedExamTypes: ExamType[] = [
   },
   {
     id: 'exam-9',
-    name: 'Avaliacao Cardiologica',
+    name: 'Avaliação Cardiológica',
     category: 'Especialidade',
     description: 'Parecer do especialista em cardiologia',
     createdBy: 'user-3',
@@ -84,7 +84,7 @@ const seedExamTypes: ExamType[] = [
   },
   {
     id: 'exam-10',
-    name: 'Avaliacao Pulmonar',
+    name: 'Avaliação Pulmonar',
     category: 'Especialidade',
     description: 'Parecer do especialista em pneumologia',
     createdBy: 'user-3',
@@ -94,16 +94,16 @@ const seedExamTypes: ExamType[] = [
     id: 'exam-11',
     name: 'Ureia',
     category: 'Laboratorial',
-    description: 'Avaliacao da funcao renal',
+    description: 'Avaliação da função renal',
     valueReference: '15-40 mg/dL',
     createdBy: 'user-3',
     createdAt: '2024-01-15T08:00:00Z',
   },
   {
     id: 'exam-12',
-    name: 'Sodio e Potassio',
+    name: 'Sódio e Potássio',
     category: 'Laboratorial',
-    description: 'Dosagem de eletrolitos',
+    description: 'Dosagem de eletrólitos',
     valueReference: 'Na: 136-145 mEq/L | K: 3.5-5.0 mEq/L',
     createdBy: 'user-3',
     createdAt: '2024-01-15T08:00:00Z',
@@ -118,10 +118,10 @@ export const ASA_CLASSIFICATIONS: Array<{
   description: string
   examples: string
 }> = [
-  { code: 'I', description: 'Paciente saudavel', examples: 'Sem doenca sistemica, sem limitacoes funcionais.' },
-  { code: 'II', description: 'Doenca sistemica leve', examples: 'Hipertensao controlada, diabetes sem complicacoes.' },
-  { code: 'III', description: 'Doenca sistemica grave', examples: 'DPOC, diabetes com complicacoes, obesidade importante.' },
-  { code: 'IV', description: 'Doenca sistemica grave com ameaca constante a vida', examples: 'ICC descompensada, insuficiencia renal avancada.' },
+  { code: 'I', description: 'Paciente saudável', examples: 'Sem doença sistêmica, sem limitações funcionais.' },
+  { code: 'II', description: 'Doença sistêmica leve', examples: 'Hipertensão controlada, diabetes sem complicações.' },
+  { code: 'III', description: 'Doença sistêmica grave', examples: 'DPOC, diabetes com complicações, obesidade importante.' },
+  { code: 'IV', description: 'Doença sistêmica grave com ameaça constante a vida', examples: 'ICC descompensada, insuficiência renal avancada.' },
   { code: 'V', description: 'Paciente moribundo', examples: 'Sem expectativa de sobrevivencia sem a cirurgia.' },
   { code: 'VI', description: 'Doador de orgaos em morte encefalica', examples: 'Paciente mantido para captacao de orgaos.' },
 ]
@@ -159,18 +159,18 @@ export const RCRI_CRITERIA = [
   },
   {
     id: 'ischemic_heart_disease',
-    name: 'Doenca isquemica cardiaca',
-    description: 'Historia de IAM, angina ou teste positivo para isquemia.',
+    name: 'Doença isquêmica cardíaca',
+    description: 'História de IAM, angina ou teste positivo para isquemia.',
   },
   {
     id: 'heart_failure',
-    name: 'Insuficiencia cardiaca',
-    description: 'Historia de congestao pulmonar, edema ou dispneia paroxistica noturna.',
+    name: 'Insuficiência cardíaca',
+    description: 'História de congestao pulmonar, edema ou dispneia paroxistica noturna.',
   },
   {
     id: 'cerebrovascular_disease',
-    name: 'Doenca cerebrovascular',
-    description: 'Historia de AVC ou AIT.',
+    name: 'Doença cerebrovascular',
+    description: 'História de AVC ou AIT.',
   },
   {
     id: 'insulin_therapy',
@@ -180,7 +180,7 @@ export const RCRI_CRITERIA = [
   {
     id: 'creatinine_gt_2',
     name: 'Creatinina > 2,0 mg/dL',
-    description: 'Insuficiencia renal com creatinina elevada.',
+    description: 'Insuficiência renal com creatinina elevada.',
   },
 ] as const
 
@@ -200,10 +200,10 @@ export function calculateRCRI(criteria: string[]) {
 export const RCRI_LEVEL_RULE = '0–1 ponto: baixo · 2 pontos: moderado · ≥3 pontos: alto'
 
 export const VSGCRI_FACTORS = [
-  { id: 'age_75', name: 'Idade >= 75 anos', description: 'Faixa etaria de maior risco.', points: 2 },
-  { id: 'coronary_disease', name: 'Doenca coronariana', description: 'Historia de DAC conhecida.', points: 2 },
-  { id: 'heart_failure', name: 'Insuficiencia cardiaca', description: 'Disfuncao cardiaca clinicamente relevante.', points: 2 },
-  { id: 'copd', name: 'DPOC', description: 'Doenca pulmonar obstrutiva cronica.', points: 1 },
+  { id: 'age_75', name: 'Idade >= 75 anos', description: 'Faixa etária de maior risco.', points: 2 },
+  { id: 'coronary_disease', name: 'Doença coronariana', description: 'História de DAC conhecida.', points: 2 },
+  { id: 'heart_failure', name: 'Insuficiência cardíaca', description: 'Disfunção cardíaca clinicamente relevante.', points: 2 },
+  { id: 'copd', name: 'DPOC', description: 'Doença pulmonar obstrutiva crônica.', points: 1 },
   { id: 'creatinine_18', name: 'Creatinina > 1,8 mg/dL', description: 'Comprometimento renal moderado a grave.', points: 2 },
   { id: 'smoker', name: 'Tabagismo ativo', description: 'Uso atual de tabaco.', points: 1 },
 ] as const

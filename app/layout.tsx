@@ -9,8 +9,8 @@ const plexSans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-ibm-plex-mono' })
 
 export const metadata: Metadata = {
-  title: 'MedRisk Pro | Sistema de Avaliacao de Risco Cirurgico',
-  description: 'Sistema hospitalar completo para avaliacao de risco cirurgico pre-operatorio',
+  title: 'MedRisk Pro | Sistema de Avaliação de Risco Cirúrgico',
+  description: 'Sistema hospitalar completo para avaliação de risco cirúrgico pre-operatorio',
   applicationName: 'MedRisk Pro',
   manifest: '/site.webmanifest',
   icons: {

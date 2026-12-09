@@ -12,31 +12,31 @@ import { AuditAction, AuditLog, ROLE_LABELS } from '@/lib/types'
 
 const ACTION_CONFIG: Partial<Record<AuditAction, { label: string; icon: React.ElementType; color: string }>> = {
   cadastro_paciente: { label: 'Cadastro de Paciente', icon: User, color: 'bg-blue-100 text-blue-800' },
-  edicao_dados_basicos: { label: 'Edicao de Dados', icon: FileText, color: 'bg-gray-100 text-gray-800' },
+  edicao_dados_basicos: { label: 'Edição de Dados', icon: FileText, color: 'bg-gray-100 text-gray-800' },
   encaminhamento_triagem: { label: 'Encaminhamento Triagem', icon: Activity, color: 'bg-cyan-100 text-cyan-800' },
   registro_sinais_vitais: { label: 'Registro de Sinais Vitais', icon: Activity, color: 'bg-green-100 text-green-800' },
-  alteracao_sinais_vitais: { label: 'Alteracao de Sinais Vitais', icon: Activity, color: 'bg-yellow-100 text-yellow-800' },
+  alteracao_sinais_vitais: { label: 'Alteração de Sinais Vitais', icon: Activity, color: 'bg-yellow-100 text-yellow-800' },
   registro_queixa: { label: 'Registro de Queixa', icon: ClipboardCheck, color: 'bg-indigo-100 text-indigo-800' },
-  encaminhamento_clinico: { label: 'Encaminhamento Clinico', icon: Stethoscope, color: 'bg-purple-100 text-purple-800' },
-  avaliacao_clinica: { label: 'Avaliacao Clinica', icon: Stethoscope, color: 'bg-purple-100 text-purple-800' },
+  encaminhamento_clinico: { label: 'Encaminhamento Clínico', icon: Stethoscope, color: 'bg-purple-100 text-purple-800' },
+  avaliacao_clinica: { label: 'Avaliação Clínica', icon: Stethoscope, color: 'bg-purple-100 text-purple-800' },
   cadastro_exame: { label: 'Cadastro de Exame', icon: FlaskConical, color: 'bg-blue-100 text-blue-800' },
-  solicitacao_exame: { label: 'Solicitacao de Exame', icon: FlaskConical, color: 'bg-blue-100 text-blue-800' },
+  solicitacao_exame: { label: 'Solicitação de Exame', icon: FlaskConical, color: 'bg-blue-100 text-blue-800' },
   coleta_exame: { label: 'Coleta de Exame', icon: FlaskConical, color: 'bg-amber-100 text-amber-800' },
-  analise_exame: { label: 'Analise de Exame', icon: FlaskConical, color: 'bg-orange-100 text-orange-800' },
+  analise_exame: { label: 'Análise de Exame', icon: FlaskConical, color: 'bg-orange-100 text-orange-800' },
   resultado_exame: { label: 'Resultado de Exame', icon: FlaskConical, color: 'bg-green-100 text-green-800' },
-  encaminhamento_laboratorio: { label: 'Encaminhamento Laboratorio', icon: FlaskConical, color: 'bg-teal-100 text-teal-800' },
+  encaminhamento_laboratorio: { label: 'Encaminhamento Laboratório', icon: FlaskConical, color: 'bg-teal-100 text-teal-800' },
   encaminhamento_cardiologia: { label: 'Encaminhamento Cardiologia', icon: Stethoscope, color: 'bg-rose-100 text-rose-800' },
   encaminhamento_anestesia: { label: 'Encaminhamento Anestesia', icon: Stethoscope, color: 'bg-cyan-100 text-cyan-800' },
-  encaminhamento_cirurgiao: { label: 'Encaminhamento Cirurgiao', icon: Stethoscope, color: 'bg-red-100 text-red-800' },
-  calculo_score: { label: 'Calculo de Score', icon: Activity, color: 'bg-violet-100 text-violet-800' },
-  classificacao_risco: { label: 'Classificacao de Risco', icon: AlertCircle, color: 'bg-red-100 text-red-800' },
-  liberacao_cirurgia: { label: 'Liberacao para Cirurgia', icon: ClipboardCheck, color: 'bg-emerald-100 text-emerald-800' },
-  contraindicacao_cirurgia: { label: 'Contraindicacao', icon: AlertCircle, color: 'bg-red-100 text-red-800' },
-  avaliacao_cardiologica_concluida: { label: 'Avaliacao Cardiologica Concluida', icon: ClipboardCheck, color: 'bg-red-100 text-red-800' },
-  avaliacao_cardiologica_atualizada: { label: 'Avaliacao Cardiologica Atualizada', icon: Activity, color: 'bg-rose-100 text-rose-800' },
-  avaliacao_anestesica_concluida: { label: 'Avaliacao Anestesica Concluida', icon: ClipboardCheck, color: 'bg-cyan-100 text-cyan-800' },
-  avaliacao_anestesica_atualizada: { label: 'Avaliacao Anestesica Atualizada', icon: Activity, color: 'bg-indigo-100 text-indigo-800' },
-  geracao_relatorio: { label: 'Geracao de Relatorio', icon: FileText, color: 'bg-gray-100 text-gray-800' },
+  encaminhamento_cirurgiao: { label: 'Encaminhamento Cirurgião', icon: Stethoscope, color: 'bg-red-100 text-red-800' },
+  calculo_score: { label: 'Cálculo de Score', icon: Activity, color: 'bg-violet-100 text-violet-800' },
+  classificacao_risco: { label: 'Classificação de Risco', icon: AlertCircle, color: 'bg-red-100 text-red-800' },
+  liberacao_cirurgia: { label: 'Liberação para Cirurgia', icon: ClipboardCheck, color: 'bg-emerald-100 text-emerald-800' },
+  contraindicacao_cirurgia: { label: 'Contraindicação', icon: AlertCircle, color: 'bg-red-100 text-red-800' },
+  avaliacao_cardiologica_concluida: { label: 'Avaliação Cardiológica Concluída', icon: ClipboardCheck, color: 'bg-red-100 text-red-800' },
+  avaliacao_cardiologica_atualizada: { label: 'Avaliação Cardiológica Atualizada', icon: Activity, color: 'bg-rose-100 text-rose-800' },
+  avaliacao_anestesica_concluida: { label: 'Avaliação Anestésica Concluída', icon: ClipboardCheck, color: 'bg-cyan-100 text-cyan-800' },
+  avaliacao_anestesica_atualizada: { label: 'Avaliação Anestésica Atualizada', icon: Activity, color: 'bg-indigo-100 text-indigo-800' },
+  geracao_relatorio: { label: 'Geração de Relatório', icon: FileText, color: 'bg-gray-100 text-gray-800' },
   login: { label: 'Login', icon: User, color: 'bg-blue-100 text-blue-800' },
   logout: { label: 'Logout', icon: User, color: 'bg-gray-100 text-gray-800' },
 }
@@ -52,7 +52,7 @@ export default function HistoricoPage() {
   if (!patient) {
     return (
       <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
-        <p className="text-muted-foreground">Paciente nao encontrado</p>
+        <p className="text-muted-foreground">Paciente não encontrado</p>
         <Button asChild>
           <Link href="/">Voltar</Link>
         </Button>
@@ -103,8 +103,8 @@ export default function HistoricoPage() {
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Historico de Auditoria</h1>
-          <p className="text-muted-foreground">Timeline completa de acoes do paciente</p>
+          <h1 className="text-2xl font-bold text-foreground">Histórico de Auditoria</h1>
+          <p className="text-muted-foreground">Timeline completa de ações do paciente</p>
         </div>
       </div>
 
@@ -157,7 +157,7 @@ export default function HistoricoPage() {
                     <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
                     
                     <div className="space-y-4">
-                      {logs.map((log, index) => {
+                      {logs.map((log) => {
                         const config = ACTION_CONFIG[log.action] || {
                           label: log.action,
                           icon: Activity,

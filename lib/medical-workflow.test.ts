@@ -7,7 +7,7 @@ import { issueMedicalDocument } from './medical-documents'
 import { projectPatientForUser, hasUserPermission } from './permissions'
 import { issueArrivalTicket, callArrivalTicket, ensureClinicalTickets, sortTickets } from './tickets'
 import { applyExamOperation } from './lab-operations'
-import type { ExamRequest, User } from './types'
+import type { ExamRequest } from './types'
 const doctor = users.find(user=>user.role==='clinico')!
 const nurse = users.find(user=>user.role==='triagem')!
 const lab = users.find(user=>user.role==='laboratorio')!

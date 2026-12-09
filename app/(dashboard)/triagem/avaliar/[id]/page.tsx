@@ -92,7 +92,7 @@ function TriageForm({patientId}:{patientId:string}) {
   if (!patient) {
     return (
       <div className="flex items-center justify-center h-96">
-        <p className="text-muted-foreground">Paciente nao encontrado</p>
+        <p className="text-muted-foreground">Paciente não encontrado</p>
       </div>
     )
   }
@@ -203,9 +203,9 @@ function TriageForm({patientId}:{patientId:string}) {
                 {patient.idade} anos | CPF: {patient.cpf} | Cirurgia: {patient.scheduledSurgery}
               </CardDescription>
               <div className="mt-3 grid gap-x-6 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
-                <p>Queixa inicial: {patient.queixaPrincipal || 'Nao informada'}</p>
-                <p>Relato da recepcao: {patient.descricaoInicial || 'Nao informado'}</p>
-                <p>Tipo sanguineo: {bloodType || patient.bloodType || 'Nao informado'}</p>
+                <p>Queixa inicial: {patient.queixaPrincipal || 'Não informada'}</p>
+                <p>Relato da recepcao: {patient.descricaoInicial || 'Não informado'}</p>
+                <p>Tipo sanguineo: {bloodType || patient.bloodType || 'Não informado'}</p>
                 <p>Alergias: {intake.intolerances ? intake.intolerances : 'Nenhuma registrada'}</p>
               </div>
             </div>
@@ -228,7 +228,7 @@ function TriageForm({patientId}:{patientId:string}) {
           <CardContent className="space-y-4">
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
               <div className="space-y-2">
-                <Label className="text-base" htmlFor="bp">Pressao Arterial</Label>
+                <Label className="text-base" htmlFor="bp">Pressão Arterial</Label>
                 <Input
                   className="h-14 rounded-lg px-4 text-base md:text-base"
                   id="bp"
@@ -238,7 +238,7 @@ function TriageForm({patientId}:{patientId:string}) {
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-base" htmlFor="hr">Freq. Cardiaca (bpm)</Label>
+                <Label className="text-base" htmlFor="hr">Freq. Cardíaca (bpm)</Label>
                 <Input
                   className="h-14 rounded-lg px-4 text-base md:text-base"
                   id="hr"
@@ -322,7 +322,7 @@ function TriageForm({patientId}:{patientId:string}) {
               <AlertTriangle className="h-5 w-5 text-primary" />
               Dados Adicionais
             </CardTitle>
-            <CardDescription>Informacoes clinicas basicas que acompanham o paciente nas proximas etapas.</CardDescription>
+            <CardDescription>Informações clínicas basicas que acompanham o paciente nas proximas etapas.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -356,12 +356,12 @@ function TriageForm({patientId}:{patientId:string}) {
             <div className="grid gap-3 sm:grid-cols-2">
               {[
                 { key: 'diabetes', label: 'Diabetes' },
-                { key: 'hypertension', label: 'Hipertensao' },
+                { key: 'hypertension', label: 'Hipertensão' },
                 { key: 'heartDisease', label: 'Cardiopatia' },
-                { key: 'respiratoryDisease', label: 'Doenca Respiratoria' },
-                { key: 'kidneyDisease', label: 'Doenca Renal' },
-                { key: 'liverDisease', label: 'Doenca Hepatica' },
-                { key: 'neurologicalDisease', label: 'Doenca Neurologica' },
+                { key: 'respiratoryDisease', label: 'Doença Respiratoria' },
+                { key: 'kidneyDisease', label: 'Doença Renal' },
+                { key: 'liverDisease', label: 'Doença Hepatica' },
+                { key: 'neurologicalDisease', label: 'Doença Neurologica' },
                 { key: 'obesity', label: 'Obesidade' },
                 { key: 'smoking', label: 'Tabagismo' },
                 { key: 'alcoholism', label: 'Etilismo' },
@@ -382,11 +382,11 @@ function TriageForm({patientId}:{patientId:string}) {
               ))}
             </div>
             <div className="space-y-2">
-              <Label className="text-base" htmlFor="other">Outras Condicoes</Label>
+              <Label className="text-base" htmlFor="other">Outras Condições</Label>
               <Textarea
                 className="min-h-28 rounded-lg px-4 py-3 text-base md:text-base"
                 id="other"
-                placeholder="Descreva outras condicoes relevantes..."
+                placeholder="Descreva outras condições relevantes..."
                 value={conditions.other}
                 onChange={e => setConditions(c => ({ ...c, other: e.target.value }))}
                 rows={2}
@@ -449,7 +449,7 @@ function TriageForm({patientId}:{patientId:string}) {
           <Textarea
                 className="min-h-28 rounded-lg px-4 py-3 text-base md:text-base"
             id="triage-notes"
-            placeholder="Adicione observacoes relevantes sobre a triagem do paciente..."
+            placeholder="Adicione observações relevantes sobre a triagem do paciente..."
             value={notes}
             onChange={e => setNotes(e.target.value)}
             rows={4}

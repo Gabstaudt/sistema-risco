@@ -44,7 +44,7 @@ function PrintPage() {
    .triage-print-sheet{font-size:10pt;line-height:1.3;overflow-wrap:anywhere}
    .triage-print-sheet .document-header .brand-logo{width:45mm;height:11mm;padding:0}
    .triage-print-sheet .document-header h1{font-size:16pt;line-height:1.2}
-   @media print{
+   @média print{
     @page{size:A4 portrait;margin:12mm}
     html,body{margin:0!important;padding:0!important}
     .triage-print-sheet{width:100%;font-size:9pt;line-height:1.25;display:flex;flex-direction:column;gap:2.5mm}

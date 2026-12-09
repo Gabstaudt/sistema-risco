@@ -1,4 +1,4 @@
-import type { ExamAgeRange, ExamRequest, ExamType, LabUrgency, Patient, User } from './types'
+import type { ExamRequest, ExamType, LabUrgency, Patient, User } from './types'
 import {hasUserPermission} from './permissions'
 import {getPatientManchesterPriority} from './manchester'
 

@@ -11,7 +11,7 @@ import { CheckCircle2, FileText, Search, ShieldCheck, User } from 'lucide-react'
 import { useData } from '@/lib/data-context'
 
 function formatDateTime(value?: string) {
-  if (!value) return 'Nao informado'
+  if (!value) return 'Não informado'
   return new Date(value).toLocaleString('pt-BR', {
     day: '2-digit',
     month: '2-digit',
@@ -48,7 +48,7 @@ export default function CirurgiaoLiberadosPage() {
 
   return (
     <>
-      <Header breadcrumbs={[{ label: 'Cirurgiao', href: '/cirurgiao' }, { label: 'Pacientes Liberados' }]} />
+      <Header breadcrumbs={[{ label: 'Cirurgião', href: '/cirurgiao' }, { label: 'Pacientes Liberados' }]} />
       <div className="min-h-[calc(100svh-4rem)] min-w-0 w-full flex-1 space-y-6 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="min-w-0 space-y-1">
           <h1 className="text-2xl font-bold text-foreground sm:text-3xl">Pacientes Liberados</h1>
@@ -63,7 +63,7 @@ export default function CirurgiaoLiberadosPage() {
             <div className="relative min-w-0">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Buscar por paciente, prontuario, cirurgia ou medico..."
+                placeholder="Buscar por paciente, prontuário, cirurgia ou médico..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="h-11 pl-10"
@@ -93,13 +93,13 @@ export default function CirurgiaoLiberadosPage() {
                           <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
                             <span>{patient.prontuario}</span>
                             <span>{patient.idade} anos</span>
-                            <span>Cirurgia: {patient.scheduledSurgery || 'Nao informada'}</span>
-                            <span>Solicitante: {patient.requestingPhysician || 'Nao informado'}</span>
+                            <span>Cirurgia: {patient.scheduledSurgery || 'Não informada'}</span>
+                            <span>Solicitante: {patient.requestingPhysician || 'Não informado'}</span>
                           </div>
                           <div className="mt-2 rounded-xl border bg-muted/20 p-3 text-sm">
-                            <p className="font-medium">Parecer cirurgico</p>
+                            <p className="font-medium">Parecer cirúrgico</p>
                             <p className="mt-1 break-words text-muted-foreground">
-                              {patient.surgicalRiskAssessment?.notes || 'Sem observacoes adicionais.'}
+                              {patient.surgicalRiskAssessment?.notes || 'Sem observações adicionais.'}
                             </p>
                             <p className="mt-2 text-xs text-muted-foreground">
                               Finalizado em {formatDateTime(patient.surgicalRiskAssessment?.completedAt)}

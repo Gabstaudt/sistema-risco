@@ -71,7 +71,7 @@ export default function CardiologistaAvaliarPage() {
   }
 
   if (!patient) {
-    return <div className="flex h-96 items-center justify-center text-muted-foreground">Paciente nao encontrado</div>
+    return <div className="flex h-96 items-center justify-center text-muted-foreground">Paciente não encontrado</div>
   }
 
   const examRequests = getExamRequestsByPatient(patientId)
@@ -131,8 +131,8 @@ export default function CardiologistaAvaliarPage() {
       action: complete ? 'avaliacao_cardiologica_concluida' : 'avaliacao_cardiologica_atualizada',
       patientId,
       details: complete
-        ? `Avaliacao cardiologica concluida. Risco: ${finalRisk}. Recomendacao: ${recommendation}. Destino: ${nextStatus}.`
-        : 'Rascunho da avaliacao cardiologica atualizado.',
+        ? `Avaliação cardiológica concluída. Risco: ${finalRisk}. Recomendação: ${recommendation}. Destino: ${nextStatus}.`
+        : 'Rascunho da avaliação cardiológica atualizado.',
     })
 
     setTimeout(() => {
@@ -145,14 +145,14 @@ export default function CardiologistaAvaliarPage() {
 
   return (
     <>
-      <Header breadcrumbs={[{ label: 'Cardiologista', href: '/cardiologista' }, { label: 'Avaliacao' }]} />
+      <Header breadcrumbs={[{ label: 'Cardiologista', href: '/cardiologista' }, { label: 'Avaliação' }]} />
       <div className="min-h-[calc(100svh-4rem)] min-w-0 flex-1 w-full space-y-6 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <Button variant="ghost" size="icon" onClick={handleBack}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="min-w-0 flex-1">
-            <h1 className="text-xl font-semibold text-foreground sm:text-2xl">Avaliacao Cardiologica Pre-Operatoria</h1>
+            <h1 className="text-xl font-semibold text-foreground sm:text-2xl">Avaliação Cardiológica Pre-Operatoria</h1>
           </div>
           <PatientStatusBadge status={patient.status} />
         </div>
@@ -176,11 +176,11 @@ export default function CardiologistaAvaliarPage() {
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <div className="space-y-1">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">Cirurgia</p>
-                <p className="font-medium">{patient.scheduledSurgery || 'Nao informada'}</p>
+                <p className="font-medium">{patient.scheduledSurgery || 'Não informada'}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">Clinico Solicitante</p>
-                <p className="font-medium">{patient.requestingPhysician || 'Nao informado'}</p>
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">Clínico Solicitante</p>
+                <p className="font-medium">{patient.requestingPhysician || 'Não informado'}</p>
               </div>
             </div>
           </CardContent>
@@ -198,7 +198,7 @@ export default function CardiologistaAvaliarPage() {
           <TabsList className="grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0 sm:grid-cols-4">
             <TabsTrigger value="resumo" className="rounded-md border px-3 py-2">Resumo</TabsTrigger>
             <TabsTrigger value="triagem" className="rounded-md border px-3 py-2">Triagem</TabsTrigger>
-            <TabsTrigger value="clinica" className="rounded-md border px-3 py-2">Avaliacao Clinica</TabsTrigger>
+            <TabsTrigger value="clinica" className="rounded-md border px-3 py-2">Avaliação Clínica</TabsTrigger>
             <TabsTrigger value="exames" className="rounded-md border px-3 py-2">Exames</TabsTrigger>
           </TabsList>
 
@@ -211,10 +211,10 @@ export default function CardiologistaAvaliarPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <p><strong>Queixa principal:</strong> {patient.queixaPrincipal || 'Nao informada'}</p>
-                <p><strong>Descricao inicial:</strong> {patient.descricaoInicial || 'Nao informada'}</p>
-                <p><strong>Hipotese clinica:</strong> {clinicalEvaluation?.hipoteseDiagnostica || 'Nao informada'}</p>
-                <p><strong>Observacoes clinicas:</strong> {clinicalEvaluation?.notes || 'Sem observacoes clinicas.'}</p>
+                <p><strong>Queixa principal:</strong> {patient.queixaPrincipal || 'Não informada'}</p>
+                <p><strong>Descrição inicial:</strong> {patient.descricaoInicial || 'Não informada'}</p>
+                <p><strong>Hipótese clínica:</strong> {clinicalEvaluation?.hipoteseDiagnostica || 'Não informada'}</p>
+                <p><strong>Observações clínicas:</strong> {clinicalEvaluation?.notes || 'Sem observações clínicas.'}</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -225,9 +225,9 @@ export default function CardiologistaAvaliarPage() {
                 <CardTitle className="text-base">Triagem</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <p><strong>Classificacao:</strong> {patient.triageRiskClassification || 'Nao classificada'}</p>
+                <p><strong>Classificação:</strong> {patient.triageRiskClassification || 'Não classificada'}</p>
                 <p><strong>Sinais vitais:</strong> {patient.visitHistory?.[0]?.triage?.vitalSignsSummary || 'Sem resumo registrado.'}</p>
-                <p><strong>Observacoes:</strong> {patient.observacoesTriagem || 'Sem observacoes de triagem.'}</p>
+                <p><strong>Observações:</strong> {patient.observacoesTriagem || 'Sem observações de triagem.'}</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -235,13 +235,13 @@ export default function CardiologistaAvaliarPage() {
           <TabsContent value="clinica">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Avaliacao Clinica</CardTitle>
+                <CardTitle className="text-base">Avaliação Clínica</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <p><strong>Motivo:</strong> {clinicalEvaluation?.motivoAvaliacao || 'Nao informado'}</p>
-                <p><strong>Historico:</strong> {clinicalEvaluation?.historicoClinico || 'Nao informado'}</p>
-                <p><strong>Tipo de cirurgia:</strong> {clinicalEvaluation?.tipoCirurgia || patient.scheduledSurgery || 'Nao informado'}</p>
-                <p><strong>Urgencia:</strong> {clinicalEvaluation?.urgencia || 'Nao informada'}</p>
+                <p><strong>Motivo:</strong> {clinicalEvaluation?.motivoAvaliacao || 'Não informado'}</p>
+                <p><strong>Histórico:</strong> {clinicalEvaluation?.historicoClinico || 'Não informado'}</p>
+                <p><strong>Tipo de cirurgia:</strong> {clinicalEvaluation?.tipoCirurgia || patient.scheduledSurgery || 'Não informado'}</p>
+                <p><strong>Urgência:</strong> {clinicalEvaluation?.urgencia || 'Não informada'}</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -249,9 +249,9 @@ export default function CardiologistaAvaliarPage() {
           <TabsContent value="exames">
             <PatientExamsHistory
               examRequests={examRequests}
-              title="Historico Completo de Exames"
+              title="Histórico Completo de Exames"
               description=""
-              emptyMessage="Este paciente ainda nao possui exames registrados."
+              emptyMessage="Este paciente ainda não possui exames registrados."
             />
           </TabsContent>
         </Tabs>
@@ -269,28 +269,28 @@ export default function CardiologistaAvaliarPage() {
               <Textarea value={surgeryType} onChange={(event) => setSurgeryType(event.target.value)} rows={3} />
             </div>
             <div className="space-y-2">
-              <Label>Urgencia</Label>
+              <Label>Urgência</Label>
               <Select value={urgency} onValueChange={(value) => setUrgency(value as SurgeryUrgency)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Selecione a urgencia" />
+                  <SelectValue placeholder="Selecione a urgência" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="eletiva">Eletiva</SelectItem>
-                  <SelectItem value="urgencia">Urgencia</SelectItem>
-                  <SelectItem value="emergencia">Emergencia</SelectItem>
+                  <SelectItem value="urgencia">Urgência</SelectItem>
+                  <SelectItem value="emergencia">Emergência</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <Label>Perfil da liberacao</Label>
+              <Label>Perfil da liberação</Label>
               <Select value={releaseProfile} onValueChange={(value) => setReleaseProfile(value as ReleaseProfile)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Selecione o perfil" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="eletiva">Eletiva</SelectItem>
-                  <SelectItem value="emergencia">Emergencia</SelectItem>
+                  <SelectItem value="emergencia">Emergência</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -310,7 +310,7 @@ export default function CardiologistaAvaliarPage() {
             <div className="space-y-2 lg:col-span-2">
               <Label>Medidas de controle de danos</Label>
               <Textarea
-                placeholder="Descreva monitorizacao, ajuste hemodinamico, manejo de anticoagulantes, acesso a UTI e outras medidas."
+                placeholder="Descreva monitorização, ajuste hemodinamico, manejo de anticoagulantes, acesso a UTI e outras medidas."
                 value={damageControlMeasures}
                 onChange={(event) => setDamageControlMeasures(event.target.value)}
                 rows={4}
@@ -320,7 +320,7 @@ export default function CardiologistaAvaliarPage() {
             <Separator className="lg:col-span-2" />
 
             <div className="space-y-2">
-              <Label>Classificacao final de risco</Label>
+              <Label>Classificação final de risco</Label>
               <Select value={finalRisk} onValueChange={(value) => setFinalRisk(value as RiskLevel)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Selecione o risco" />
@@ -329,16 +329,16 @@ export default function CardiologistaAvaliarPage() {
                   <SelectItem value="baixo">Baixo</SelectItem>
                   <SelectItem value="moderado">Moderado</SelectItem>
                   <SelectItem value="alto">Alto</SelectItem>
-                  <SelectItem value="critico">Critico</SelectItem>
+                  <SelectItem value="critico">Crítico</SelectItem>
                   <SelectItem value="contraindicado">Contraindicado</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Recomendacao</Label>
+              <Label>Recomendação</Label>
               <Select value={recommendation} onValueChange={(value) => setRecommendation(value as Recommendation)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Selecione a recomendacao" />
+                  <SelectValue placeholder="Selecione a recomendação" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="aprovar">Liberar para anestesista</SelectItem>
@@ -349,13 +349,13 @@ export default function CardiologistaAvaliarPage() {
             </div>
 
             <div className="space-y-2 lg:col-span-2">
-              <Label>Anestesista Responsavel</Label>
+              <Label>Anestesista Responsável</Label>
               <Select value={assignedAnesthesiologistId} onValueChange={setAssignedAnesthesiologistId}>
                 <SelectTrigger>
                   <SelectValue placeholder="Selecione um anestesista ou deixe em aberto" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="unassigned">Sem definicao no momento</SelectItem>
+                  <SelectItem value="unassigned">Sem definição no momento</SelectItem>
                   {anesthesiologists.map((anesthesiologist) => (
                     <SelectItem key={anesthesiologist.id} value={anesthesiologist.id}>
                       {anesthesiologist.name}
@@ -390,9 +390,9 @@ export default function CardiologistaAvaliarPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              {recommendation === 'aprovar' && 'Paciente segue para a fila do anestesista apos a conclusao deste parecer.'}
-              {recommendation === 'adiar' && 'Paciente permanece fora da fila cirurgica ate estabilizacao e nova reavaliacao.'}
-              {recommendation === 'contraindicar' && 'Paciente nao deve seguir ao cirurgiao neste momento.'}
+              {recommendation === 'aprovar' && 'Paciente segue para a fila do anestesista após a conclusão deste parecer.'}
+              {recommendation === 'adiar' && 'Paciente permanece fora da fila cirúrgica até estabilização e nova reavaliação.'}
+              {recommendation === 'contraindicar' && 'Paciente não deve seguir ao cirurgião neste momento.'}
             </CardContent>
           </Card>
         )}
