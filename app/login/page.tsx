@@ -16,6 +16,16 @@ import {
   ArrowRight
 } from 'lucide-react'
 
+const institutionalLogos = [
+  { name: 'UEPA – Universidade do Estado do Pará', src: '/institucional/uepa.png' },
+  {
+    name: 'Mestrado Profissional em Cirurgia e Pesquisa Experimental (CIPE)',
+    src: '/institucional/cipe.png',
+    className: 'rounded-full',
+  },
+  { name: 'CAPES', src: '/institucional/capes.png' },
+]
+
 export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -186,6 +196,28 @@ export default function LoginPage() {
           <p className="text-center text-sm text-muted-foreground mt-6">
             Todas as ações são registradas para auditoria.
           </p>
+
+          {/* Apoio institucional */}
+          <div className="mt-10">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px flex-1 bg-border" />
+              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                Apoio institucional
+              </span>
+              <span className="h-px flex-1 bg-border" />
+            </div>
+            <div className="flex items-center justify-center gap-8 sm:gap-10">
+              {institutionalLogos.map((logo) => (
+                <img
+                  key={logo.name}
+                  src={logo.src}
+                  alt={logo.name}
+                  title={logo.name}
+                  className={`h-14 sm:h-16 w-auto object-contain opacity-85 transition-opacity hover:opacity-100 ${logo.className ?? ''}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
