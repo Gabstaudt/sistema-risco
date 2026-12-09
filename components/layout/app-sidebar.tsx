@@ -125,12 +125,12 @@ const getNavigation = (
       {
         title: 'Atendimento',
         items: [
-          { title: 'Aguardando Avaliacao', url: '/clinico/fila', icon: Stethoscope, badge: stats.emAvaliacaoClinica },
+          { title: 'Aguardando Avaliação', url: '/clinico/fila', icon: Stethoscope, badge: stats.emAvaliacaoClinica },
           { title: 'Resultados de Exames', url: '/clinico/resultados', icon: FileText },
         ],
       },
       {
-        title: 'Configuracoes',
+        title: 'Configurações',
         items: [
           { title: 'Tipos de Exames', url: '/clinico/exames', icon: TestTube },
         ],
@@ -166,7 +166,7 @@ const getNavigation = (
         title: 'Risco cirúrgico — Cardiologia',
         items: [
           { title: 'Calculadora de risco', url: '/cardiologista/calculadora', icon: Heart },
-          { title: 'Aguardando Avaliacao', url: '/cardiologista/fila', icon: Heart, badge: stats.aguardandoCardiologia },
+          { title: 'Aguardando Avaliação', url: '/cardiologista/fila', icon: Heart, badge: stats.aguardandoCardiologia },
         ],
       },
     ],
@@ -180,9 +180,9 @@ const getNavigation = (
         ],
       },
       {
-        title: 'Avaliacao Pre-Anestesica',
+        title: 'Avaliação Pre-Anestesica',
         items: [
-          { title: 'Aguardando Avaliacao', url: '/anestesista/fila', icon: ShieldPlus, badge: stats.aguardandoAnestesia },
+          { title: 'Aguardando Avaliação', url: '/anestesista/fila', icon: ShieldPlus, badge: stats.aguardandoAnestesia },
         ],
       },
     ],
@@ -195,15 +195,15 @@ const getNavigation = (
         ],
       },
       {
-        title: 'Avaliacoes',
+        title: 'Avaliações',
         items: [
-          { title: 'Aguardando Avaliacao', url: '/cirurgiao/fila', icon: Syringe, badge: stats.aguardandoCirurgiao },
+          { title: 'Aguardando Avaliação', url: '/cirurgiao/fila', icon: Syringe, badge: stats.aguardandoCirurgiao },
           { title: 'Cirurgia e pós-operatório', url: '/cirurgiao/acompanhamento', icon: ClipboardList },
           { title: 'Tipos de exames', url: '/cirurgiao/exames', icon: TestTube },
         ],
       },
       {
-        title: 'Relatorios',
+        title: 'Relatórios',
         items: [
           { title: 'Pacientes Liberados', url: '/cirurgiao/liberados', icon: FileText },
           { title: 'Alto Risco', url: '/cirurgiao/alto-risco', icon: AlertCircle },
@@ -216,7 +216,7 @@ const getNavigation = (
         items: [
           {title:'Setores',url:'/admin/setores',icon:Users},
           { title: 'Início', url: '/admin', icon: LayoutDashboard },
-          { title: 'Usuarios', url: '/admin/usuarios', icon: Users },
+          { title: 'Usuários', url: '/admin/usuarios', icon: Users },
           {title:'Profissionais de saúde',url:'/admin/profissionais',icon:Stethoscope},
           {title:'Pacientes cadastrados',url:'/admin/pacientes',icon:Users},
         ],
