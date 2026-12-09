@@ -17,14 +17,30 @@ import {
 } from 'lucide-react'
 
 const institutionalLogos = [
-  { name: 'UEPA – Universidade do Estado do Pará', src: '/institucional/uepa.png' },
   {
     name: 'Mestrado Profissional em Cirurgia e Pesquisa Experimental (CIPE)',
     src: '/institucional/cipe.png',
     className: 'rounded-full',
   },
+  { name: 'UEPA – Universidade do Estado do Pará', src: '/institucional/uepa.png' },
   { name: 'CAPES', src: '/institucional/capes.png' },
 ]
+
+function InstitutionalLogos() {
+  return (
+    <>
+      {institutionalLogos.map((logo) => (
+        <img
+          key={logo.name}
+          src={logo.src}
+          alt={logo.name}
+          title={logo.name}
+          className={`h-14 xl:h-16 w-auto object-contain ${logo.className ?? ''}`}
+        />
+      ))}
+    </>
+  )
+}
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -83,6 +99,9 @@ export default function LoginPage() {
           <BrandLogo variant="negative" className="w-[320px] -ml-4 mb-12" />
           <h1 className="text-4xl xl:text-5xl font-bold leading-tight mb-6 text-balance">Segurança em cada passagem.</h1>
           <p className="max-w-md text-lg leading-relaxed text-white/80">Cada etapa da jornada, registrada e segura. Precisão e cuidado na avaliação de risco cirúrgico.</p>
+        </div>
+        <div className="absolute bottom-10 left-12 xl:left-20 z-10 flex items-center gap-6 rounded-2xl bg-white/95 px-6 py-3 shadow-lg shadow-black/10">
+          <InstitutionalLogos />
         </div>
       </div>
 
@@ -197,26 +216,9 @@ export default function LoginPage() {
             Todas as ações são registradas para auditoria.
           </p>
 
-          {/* Apoio institucional */}
-          <div className="mt-10">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-px flex-1 bg-border" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                Apoio institucional
-              </span>
-              <span className="h-px flex-1 bg-border" />
-            </div>
-            <div className="flex items-center justify-center gap-8 sm:gap-10">
-              {institutionalLogos.map((logo) => (
-                <img
-                  key={logo.name}
-                  src={logo.src}
-                  alt={logo.name}
-                  title={logo.name}
-                  className={`h-14 sm:h-16 w-auto object-contain opacity-85 transition-opacity hover:opacity-100 ${logo.className ?? ''}`}
-                />
-              ))}
-            </div>
+          {/* Logos institucionais — no celular o painel verde fica oculto */}
+          <div className="mt-10 flex items-center justify-center gap-8 lg:hidden">
+            <InstitutionalLogos />
           </div>
         </div>
       </div>
