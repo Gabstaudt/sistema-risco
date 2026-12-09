@@ -61,6 +61,8 @@ export type PatientStatus =
 
 export type Priority = 'baixa' | 'normal' | 'alta' | 'urgente'
 
+export type ScoreRiskLevel = 'baixo' | 'moderado' | 'alto'
+
 export type RiskLevel = 'baixo' | 'moderado' | 'alto' | 'contraindicado' | 'pendente' | 'critico'
 
 export type ASAClassification = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI'
@@ -237,7 +239,7 @@ export interface RiskScores {
 
 export interface CardiologyAssessment {
   specialistReferral?: string
-  riskScores?: Partial<Record<'rcri' | 'vsgcri' | 'emapo' | 'acp', { result: string; interpretation: string }>>
+  riskScores?: Partial<Record<'rcri' | 'vsgcri' | 'emapo' | 'acp', { result: string; interpretation: string; level?: ScoreRiskLevel }>>
   surgeryType?: string
   urgency?: SurgeryUrgency
   releaseProfile?: 'eletiva' | 'emergencia'
