@@ -102,7 +102,7 @@ export default function ClinicoResultadosPage() {
               <div className="relative min-w-0 flex-1">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Buscar por paciente, prontuario, exame ou resultado..."
+                  placeholder="Buscar por paciente, prontuário, exame ou resultado..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="pl-10"
@@ -119,7 +119,7 @@ export default function ClinicoResultadosPage() {
                     <SelectItem value="solicitado">Aguardando coleta</SelectItem>
                     <SelectItem value="coletado">Coletado</SelectItem>
                     <SelectItem value="em_analise">Aguardando resultado</SelectItem>
-                    <SelectItem value="concluido">Concluido</SelectItem>
+                    <SelectItem value="concluido">Concluído</SelectItem>
                     <SelectItem value="cancelado">Cancelado</SelectItem>
                   </SelectContent>
                 </Select>
@@ -147,7 +147,7 @@ export default function ClinicoResultadosPage() {
           description=""
           emptyMessage="Nenhum exame corresponde aos filtros aplicados."
           patientLinkBuilder={(patientId) => `/paciente/${patientId}`}
-          actionLabel="Abrir prontuario"
+          actionLabel="Abrir prontuário"
         />
       </div>
     </>

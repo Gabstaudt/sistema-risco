@@ -1,5 +1,4 @@
 'use client'
-import { hasUserPermission } from '@/lib/permissions'
 
 import Link from 'next/link'
 import { CardiologyRiskScores, getCardiologyScores } from '@/components/shared/cardiology-risk-scores'
@@ -74,7 +73,7 @@ export default function CirurgiaoAvaliarPage() {
   if (!patient) {
     return (
       <div className="flex items-center justify-center h-96">
-        <p className="text-muted-foreground">Paciente nao encontrado</p>
+        <p className="text-muted-foreground">Paciente não encontrado</p>
       </div>
     )
   }
@@ -115,8 +114,8 @@ export default function CirurgiaoAvaliarPage() {
       userId: user!.id,
       patientId,
       details: complete
-        ? `Avaliacao cirurgica concluida. Risco informado pela cardiologia: ${finalRisk || 'pendente'}. Recomendacao: ${recommendation}`
-        : 'Dados de avaliacao cirurgica atualizados',
+        ? `Avaliação cirúrgica concluída. Risco informado pela cardiologia: ${finalRisk || 'pendente'}. Recomendação: ${recommendation}`
+        : 'Dados de avaliação cirúrgica atualizados',
     })
 
     setTimeout(() => {
@@ -202,12 +201,12 @@ export default function CirurgiaoAvaliarPage() {
               </p>
             </div>
             <div className="min-w-0 space-y-1">
-              <p className="text-xs text-muted-foreground uppercase tracking-wide">Medico Solicitante</p>
-              <p className="break-words font-medium">{patient.requestingPhysician || 'Nao informado'}</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wide">Médico Solicitante</p>
+              <p className="break-words font-medium">{patient.requestingPhysician || 'Não informado'}</p>
             </div>
             <div className="min-w-0 space-y-1">
               <p className="text-xs text-muted-foreground uppercase tracking-wide">Tipo Sanguineo</p>
-              <p className="font-medium">{bloodType || patient.bloodType || 'Nao informado'}</p>
+              <p className="font-medium">{bloodType || patient.bloodType || 'Não informado'}</p>
             </div>
             <div className="min-w-0 space-y-1">
               <p className="text-xs text-muted-foreground uppercase tracking-wide">Convenio</p>
@@ -257,15 +256,15 @@ export default function CirurgiaoAvaliarPage() {
                   <>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div className="min-w-0 space-y-1">
-                        <p className="text-xs text-muted-foreground">Pressao Arterial</p>
+                        <p className="text-xs text-muted-foreground">Pressão Arterial</p>
                         <p className="break-words font-medium">{triageData.vitalSigns?.bloodPressure || '-'}</p>
                       </div>
                       <div className="min-w-0 space-y-1">
-                        <p className="text-xs text-muted-foreground">Freq. Cardiaca</p>
+                        <p className="text-xs text-muted-foreground">Freq. Cardíaca</p>
                         <p className="font-medium">{triageData.vitalSigns?.heartRate || '-'} bpm</p>
                       </div>
                       <div className="min-w-0 space-y-1">
-                        <p className="text-xs text-muted-foreground">Saturacao O2</p>
+                        <p className="text-xs text-muted-foreground">Saturação O2</p>
                         <p className="font-medium">{triageData.vitalSigns?.oxygenSaturation || '-'}%</p>
                       </div>
                       <div className="min-w-0 space-y-1">
@@ -280,12 +279,12 @@ export default function CirurgiaoAvaliarPage() {
                     </div>
                     <Separator />
                     <div>
-                      <p className="text-xs text-muted-foreground mb-1">Observacoes</p>
-                      <p className="break-words text-sm">{triageData.notes || 'Sem observacoes de triagem.'}</p>
+                      <p className="text-xs text-muted-foreground mb-1">Observações</p>
+                      <p className="break-words text-sm">{triageData.notes || 'Sem observações de triagem.'}</p>
                     </div>
                   </>
                 ) : (
-                  <p className="text-muted-foreground text-sm">Triagem nao realizada</p>
+                  <p className="text-muted-foreground text-sm">Triagem não realizada</p>
                 )}
               </CardContent>
             </Card>
@@ -303,12 +302,12 @@ export default function CirurgiaoAvaliarPage() {
 
                     <div>
                       <p className="mb-2 break-words text-sm"><span className="font-medium">Tipo de lesão:</span> {clinicalEval.lesionType || 'Não informado'}</p>
-                      <p className="text-xs text-muted-foreground mb-1">Observacoes Clinicas</p>
-                      <p className="break-words text-sm">{clinicalEval.notes || 'Sem observacoes clinicas.'}</p>
+                      <p className="text-xs text-muted-foreground mb-1">Observações Clínicas</p>
+                      <p className="break-words text-sm">{clinicalEval.notes || 'Sem observações clínicas.'}</p>
                     </div>
                   </>
                 ) : (
-                  <p className="text-muted-foreground text-sm">Avaliacao clinica nao realizada</p>
+                  <p className="text-muted-foreground text-sm">Avaliação clínica não realizada</p>
                 )}
               </CardContent>
             </Card>
@@ -328,15 +327,15 @@ export default function CirurgiaoAvaliarPage() {
                 <>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Pressao Arterial</p>
+                      <p className="text-xs text-muted-foreground">Pressão Arterial</p>
                       <p className="break-words font-medium">{triageData.vitalSigns?.bloodPressure || '-'}</p>
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Freq. Cardiaca</p>
+                      <p className="text-xs text-muted-foreground">Freq. Cardíaca</p>
                       <p className="font-medium">{triageData.vitalSigns?.heartRate || '-'} bpm</p>
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Saturacao O2</p>
+                      <p className="text-xs text-muted-foreground">Saturação O2</p>
                       <p className="font-medium">{triageData.vitalSigns?.oxygenSaturation || '-'}%</p>
                     </div>
                     <div className="min-w-0 space-y-1">
@@ -354,12 +353,12 @@ export default function CirurgiaoAvaliarPage() {
                     <p className="text-xs text-muted-foreground mb-2">Comorbidades</p>
                     <div className="flex flex-wrap gap-1">
                       {triageData.comorbidities?.diabetes && <span className="text-xs bg-muted px-2 py-1 rounded">Diabetes</span>}
-                      {triageData.comorbidities?.hypertension && <span className="text-xs bg-muted px-2 py-1 rounded">Hipertensao</span>}
+                      {triageData.comorbidities?.hypertension && <span className="text-xs bg-muted px-2 py-1 rounded">Hipertensão</span>}
                       {triageData.comorbidities?.heartDisease && <span className="text-xs bg-muted px-2 py-1 rounded">Cardiopatia</span>}
                       {triageData.comorbidities?.respiratoryDisease && (
-                        <span className="text-xs bg-muted px-2 py-1 rounded">Doenca Respiratoria</span>
+                        <span className="text-xs bg-muted px-2 py-1 rounded">Doença Respiratoria</span>
                       )}
-                      {triageData.comorbidities?.kidneyDisease && <span className="text-xs bg-muted px-2 py-1 rounded">Doenca Renal</span>}
+                      {triageData.comorbidities?.kidneyDisease && <span className="text-xs bg-muted px-2 py-1 rounded">Doença Renal</span>}
                       {triageData.comorbidities?.smoking && <span className="text-xs bg-muted px-2 py-1 rounded">Tabagismo</span>}
                       {!Object.values(triageData.comorbidities || {}).some((v) => v === true) && (
                         <span className="text-xs text-muted-foreground">Nenhuma registrada</span>
@@ -368,12 +367,12 @@ export default function CirurgiaoAvaliarPage() {
                   </div>
                   <Separator />
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1">Observacoes</p>
-                    <p className="break-words text-sm">{triageData.notes || 'Sem observacoes de triagem.'}</p>
+                    <p className="text-xs text-muted-foreground mb-1">Observações</p>
+                    <p className="break-words text-sm">{triageData.notes || 'Sem observações de triagem.'}</p>
                   </div>
                 </>
               ) : (
-                <p className="text-muted-foreground text-sm">Triagem nao realizada</p>
+                <p className="text-muted-foreground text-sm">Triagem não realizada</p>
               )}
             </CardContent>
           </Card>
@@ -393,12 +392,12 @@ export default function CirurgiaoAvaliarPage() {
 
                   <div>
                     <p className="mb-2 break-words text-sm"><span className="font-medium">Tipo de lesão:</span> {clinicalEval.lesionType || 'Não informado'}</p>
-                      <p className="text-xs text-muted-foreground mb-1">Observacoes Clinicas</p>
-                    <p className="break-words text-sm">{clinicalEval.notes || 'Sem observacoes clinicas.'}</p>
+                      <p className="text-xs text-muted-foreground mb-1">Observações Clínicas</p>
+                    <p className="break-words text-sm">{clinicalEval.notes || 'Sem observações clínicas.'}</p>
                   </div>
                 </>
               ) : (
-                <p className="text-muted-foreground text-sm">Avaliacao clinica nao realizada</p>
+                <p className="text-muted-foreground text-sm">Avaliação clínica não realizada</p>
               )}
             </CardContent>
           </Card>
@@ -421,7 +420,7 @@ export default function CirurgiaoAvaliarPage() {
                       <p className="font-medium">{cardiologyAssessment.surgeryType || patient.scheduledSurgery || '-'}</p>
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Urgencia</p>
+                      <p className="text-xs text-muted-foreground">Urgência</p>
                       <p className="font-medium">{cardiologyAssessment.urgency || '-'}</p>
                     </div>
                     <div className="min-w-0 space-y-1">
@@ -433,11 +432,11 @@ export default function CirurgiaoAvaliarPage() {
                       <p className="font-medium">{cardiologyAssessment.finalRiskLevel || '-'}</p>
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Recomendacao</p>
+                      <p className="text-xs text-muted-foreground">Recomendação</p>
                       <p className="font-medium">{cardiologyAssessment.recommendation || '-'}</p>
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Liberacao</p>
+                      <p className="text-xs text-muted-foreground">Liberação</p>
                       <p className="font-medium">{cardiologyAssessment.releaseProfile || '-'}</p>
                     </div>
                   </div>
@@ -447,12 +446,12 @@ export default function CirurgiaoAvaliarPage() {
                     <p className="break-words text-sm">{cardiologyAssessment.damageControlMeasures || 'Sem medidas adicionais registradas.'}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1">Observacoes</p>
-                    <p className="break-words text-sm">{cardiologyAssessment.notes || 'Sem observacoes cardiologicas.'}</p>
+                    <p className="text-xs text-muted-foreground mb-1">Observações</p>
+                    <p className="break-words text-sm">{cardiologyAssessment.notes || 'Sem observações cardiologicas.'}</p>
                   </div>
                 </>
               ) : (
-                <p className="text-muted-foreground text-sm">Parecer cardiologico ainda nao registrado.</p>
+                <p className="text-muted-foreground text-sm">Parecer cardiológico ainda não registrado.</p>
               )}
             </CardContent>
           </Card>
@@ -471,7 +470,7 @@ export default function CirurgiaoAvaliarPage() {
                 <>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Historico Anestesico</p>
+                      <p className="text-xs text-muted-foreground">Histórico Anestésico</p>
                       <p className="font-medium">{anesthesiaAssessment.anestheticHistory || '-'}</p>
                     </div>
                     <div className="min-w-0 space-y-1">
@@ -492,12 +491,12 @@ export default function CirurgiaoAvaliarPage() {
                         {anesthesiaAssessment.fitForAnesthesia === true
                           ? 'Sim'
                           : anesthesiaAssessment.fitForAnesthesia === false
-                            ? 'Nao'
+                            ? 'Não'
                             : '-'}
                       </p>
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Recomendacao</p>
+                      <p className="text-xs text-muted-foreground">Recomendação</p>
                       <p className="font-medium">{anesthesiaAssessment.recommendation || '-'}</p>
                     </div>
                   </div>
@@ -507,12 +506,12 @@ export default function CirurgiaoAvaliarPage() {
                     <p className="break-words text-sm">{anesthesiaAssessment.additionalRequests || 'Nenhum complemento solicitado.'}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1">Observacoes</p>
-                    <p className="break-words text-sm">{anesthesiaAssessment.notes || 'Sem observacoes anestesicas.'}</p>
+                    <p className="text-xs text-muted-foreground mb-1">Observações</p>
+                    <p className="break-words text-sm">{anesthesiaAssessment.notes || 'Sem observações anestesicas.'}</p>
                   </div>
                 </>
               ) : (
-                <p className="text-muted-foreground text-sm">Parecer anestesico ainda nao registrado.</p>
+                <p className="text-muted-foreground text-sm">Parecer anestésico ainda não registrado.</p>
               )}
             </CardContent>
           </Card>
@@ -521,9 +520,9 @@ export default function CirurgiaoAvaliarPage() {
         <TabsContent value="exams">
           <PatientExamsHistory
             examRequests={patientExamRequests}
-            title="Historico Completo de Exames"
+            title="Histórico Completo de Exames"
             description=""
-            emptyMessage="Este paciente ainda nao possui exames registrados."
+            emptyMessage="Este paciente ainda não possui exames registrados."
           />
         </TabsContent>
       </Tabs>
@@ -591,10 +590,10 @@ export default function CirurgiaoAvaliarPage() {
             </div>
 
             <div className="space-y-2">
-              <Label>Recomendacao</Label>
+              <Label>Recomendação</Label>
               <Select value={recommendation} onValueChange={(value) => setRecommendation(value as typeof recommendation)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Selecione a recomendacao" />
+                  <SelectValue placeholder="Selecione a recomendação" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="aprovar">Aprovar para Cirurgia</SelectItem>
@@ -619,9 +618,9 @@ export default function CirurgiaoAvaliarPage() {
           )}
 
           <div className="space-y-2">
-            <Label>Parecer e Observacoes</Label>
+            <Label>Parecer e Observações</Label>
             <Textarea
-              placeholder="Descreva o parecer clinico, justificativas e recomendacoes especiais..."
+              placeholder="Descreva o parecer clínico, justificativas e recomendações especiais..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={5}

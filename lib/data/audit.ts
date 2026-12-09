@@ -60,7 +60,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Ana Santos',
     userRole: 'triagem',
     action: 'encaminhamento_clinico',
-    description: 'Paciente encaminhado para avaliacao clinica',
+    description: 'Paciente encaminhado para avaliação clínica',
     timestamp: new Date(Date.now() - 1.4 * 3600000).toISOString(),
   },
   // Paciente 5 - exames solicitados
@@ -91,7 +91,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Dr. Carlos Mendes',
     userRole: 'clinico',
     action: 'avaliacao_clinica',
-    description: 'Avaliacao clinica realizada. Hipotese: Colecistite cronica calculosa',
+    description: 'Avaliação clínica realizada. Hipótese: Colecistite crônica calculosa',
     timestamp: new Date(Date.now() - 5 * 3600000).toISOString(),
   },
   {
@@ -132,7 +132,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Dr. Carlos Mendes',
     userRole: 'clinico',
     action: 'avaliacao_clinica',
-    description: 'Avaliacao clinica realizada. Paciente de alto risco cardiovascular.',
+    description: 'Avaliação clínica realizada. Paciente de alto risco cardiovascular.',
     timestamp: new Date(Date.now() - 22 * 3600000).toISOString(),
   },
   {
@@ -172,7 +172,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Pedro Oliveira',
     userRole: 'laboratorio',
     action: 'resultado_exame',
-    description: 'Resultado de ECG registrado - alteracoes isquemicas em parede inferior',
+    description: 'Resultado de ECG registrado - alterações isquemicas em parede inferior',
     timestamp: new Date(Date.now() - 16 * 3600000).toISOString(),
   },
   {
@@ -192,7 +192,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Pedro Oliveira',
     userRole: 'laboratorio',
     action: 'resultado_exame',
-    description: 'Parecer cardiologico registrado',
+    description: 'Parecer cardiológico registrado',
     timestamp: new Date(Date.now() - 13 * 3600000).toISOString(),
   },
   {
@@ -202,7 +202,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Dr. Carlos Mendes',
     userRole: 'clinico',
     action: 'encaminhamento_cirurgiao',
-    description: 'Paciente encaminhado para avaliacao do cirurgiao',
+    description: 'Paciente encaminhado para avaliação do cirurgião',
     timestamp: new Date(Date.now() - 12 * 3600000).toISOString(),
   },
   // Paciente 9 - liberado
@@ -223,7 +223,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Dr. Carlos Mendes',
     userRole: 'clinico',
     action: 'avaliacao_clinica',
-    description: 'Avaliacao clinica realizada. Paciente jovem sem comorbidades.',
+    description: 'Avaliação clínica realizada. Paciente jovem sem comorbidades.',
     timestamp: new Date(Date.now() - 70 * 3600000).toISOString(),
   },
   {
@@ -253,7 +253,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Dr. Roberto Lima',
     userRole: 'cirurgiao',
     action: 'liberacao_cirurgia',
-    description: 'Paciente LIBERADO para procedimento cirurgico',
+    description: 'Paciente LIBERADO para procedimento cirúrgico',
     timestamp: new Date(Date.now() - 48 * 3600000).toISOString(),
   },
   {
@@ -263,7 +263,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Dr. Roberto Lima',
     userRole: 'cirurgiao',
     action: 'geracao_relatorio',
-    description: 'Relatorio final de avaliacao pre-operatoria gerado',
+    description: 'Relatório final de avaliação pre-operatoria gerado',
     timestamp: new Date(Date.now() - 48 * 3600000).toISOString(),
   },
   // Paciente 10 - alto risco
@@ -315,7 +315,7 @@ export const auditLogs: AuditLog[] = [
     userName: 'Dr. Roberto Lima',
     userRole: 'cirurgiao',
     action: 'contraindicacao_cirurgia',
-    description: 'Cirurgia CONTRAINDICADA - ICC descompensada, multiplas comorbidades',
+    description: 'Cirurgia CONTRAINDICADA - ICC descompensada, múltiplas comorbidades',
     timestamp: new Date(Date.now() - 96 * 3600000).toISOString(),
   },
 ]

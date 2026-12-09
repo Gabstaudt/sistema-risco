@@ -19,7 +19,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useAuth } from '@/lib/auth'
 import { useData } from '@/lib/data-context'
 import type { ASAClassification } from '@/lib/types'
-import { Activity, ArrowLeft, Save, ShieldPlus, Syringe, User } from 'lucide-react'
+import { Activity, ArrowLeft, Save, Syringe, User } from 'lucide-react'
 
 type Recommendation = 'aprovar' | 'reavaliar' | 'contraindicar'
 
@@ -64,7 +64,7 @@ export default function AnestesistaAvaliarPage() {
   }
 
   if (!patient) {
-    return <div className="flex h-96 items-center justify-center text-muted-foreground">Paciente nao encontrado</div>
+    return <div className="flex h-96 items-center justify-center text-muted-foreground">Paciente não encontrado</div>
   }
 
   const examRequests = getExamRequestsByPatient(patientId)
@@ -113,8 +113,8 @@ export default function AnestesistaAvaliarPage() {
       action: complete ? 'avaliacao_anestesica_concluida' : 'avaliacao_anestesica_atualizada',
       patientId,
       details: complete
-        ? `Avaliacao anestesica concluida. ASA: ${asaClassification || 'nao definido'}. Recomendacao: ${recommendation}. Destino: ${nextStatus}.`
-        : 'Rascunho da avaliacao anestesica atualizado.',
+        ? `Avaliação anestésica concluída. ASA: ${asaClassification || 'nao definido'}. Recomendação: ${recommendation}. Destino: ${nextStatus}.`
+        : 'Rascunho da avaliação anestésica atualizado.',
     })
 
     setTimeout(() => {
@@ -127,14 +127,14 @@ export default function AnestesistaAvaliarPage() {
 
   return (
     <>
-      <Header breadcrumbs={[{ label: 'Anestesista', href: '/anestesista' }, { label: 'Avaliacao' }]} />
+      <Header breadcrumbs={[{ label: 'Anestesista', href: '/anestesista' }, { label: 'Avaliação' }]} />
       <div className="min-h-[calc(100svh-4rem)] min-w-0 flex-1 w-full space-y-6 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <Button variant="ghost" size="icon" onClick={handleBack}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="min-w-0 flex-1">
-            <h1 className="text-xl font-semibold text-foreground sm:text-2xl">Avaliacao Pre-Anestesica</h1>
+            <h1 className="text-xl font-semibold text-foreground sm:text-2xl">Avaliação Pre-Anestesica</h1>
           </div>
           <PatientStatusBadge status={patient.status} />
         </div>
@@ -158,15 +158,15 @@ export default function AnestesistaAvaliarPage() {
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <div className="space-y-1">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">Cirurgia</p>
-                <p className="font-medium">{patient.scheduledSurgery || 'Nao informada'}</p>
+                <p className="font-medium">{patient.scheduledSurgery || 'Não informada'}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">Cardiologista</p>
-                <p className="font-medium">{patient.clinicalAssignedCardiologistName || 'Nao informado'}</p>
+                <p className="font-medium">{patient.clinicalAssignedCardiologistName || 'Não informado'}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">Risco Cardiologico</p>
-                <p className="font-medium">{cardiologyAssessment?.finalRiskLevel || 'Nao definido'}</p>
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">Risco Cardiológico</p>
+                <p className="font-medium">{cardiologyAssessment?.finalRiskLevel || 'Não definido'}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">Suporte pos-op</p>
@@ -175,7 +175,7 @@ export default function AnestesistaAvaliarPage() {
                     ? 'C/ UTI'
                     : cardiologyAssessment?.postoperativeSupport === 'sem_uti'
                       ? 'S/ UTI'
-                      : 'Nao definido'}
+                      : 'Não definido'}
                 </p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export default function AnestesistaAvaliarPage() {
           <TabsList className="grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0 sm:grid-cols-5">
             <TabsTrigger value="resumo" className="rounded-md border px-3 py-2">Resumo</TabsTrigger>
             <TabsTrigger value="triagem" className="rounded-md border px-3 py-2">Triagem</TabsTrigger>
-            <TabsTrigger value="clinica" className="rounded-md border px-3 py-2">Clinica</TabsTrigger>
+            <TabsTrigger value="clinica" className="rounded-md border px-3 py-2">Clínica</TabsTrigger>
             <TabsTrigger value="cardiologia" className="rounded-md border px-3 py-2">Cardiologia</TabsTrigger>
             <TabsTrigger value="exames" className="rounded-md border px-3 py-2">Exames</TabsTrigger>
           </TabsList>
@@ -204,10 +204,10 @@ export default function AnestesistaAvaliarPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <p><strong>Queixa principal:</strong> {patient.queixaPrincipal || 'Nao informada'}</p>
-                <p><strong>Hipotese clinica:</strong> {clinicalEvaluation?.hipoteseDiagnostica || 'Nao informada'}</p>
+                <p><strong>Queixa principal:</strong> {patient.queixaPrincipal || 'Não informada'}</p>
+                <p><strong>Hipótese clínica:</strong> {clinicalEvaluation?.hipoteseDiagnostica || 'Não informada'}</p>
                 <p><strong>Alergias:</strong> {patient.allergies?.join(', ') || 'Nenhuma registrada'}</p>
-                <p><strong>Comorbidades:</strong> {clinicalEvaluation?.historicoClinico || 'Nao informado'}</p>
+                <p><strong>Comorbidades:</strong> {clinicalEvaluation?.historicoClinico || 'Não informado'}</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -216,33 +216,33 @@ export default function AnestesistaAvaliarPage() {
             <Card>
               <CardHeader><CardTitle className="text-base">Triagem</CardTitle></CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <p><strong>Classificacao:</strong> {patient.triageRiskClassification || 'Nao classificada'}</p>
+                <p><strong>Classificação:</strong> {patient.triageRiskClassification || 'Não classificada'}</p>
                 <p><strong>Sinais vitais:</strong> {patient.visitHistory?.[0]?.triage?.vitalSignsSummary || 'Sem resumo registrado.'}</p>
-                <p><strong>Observacoes:</strong> {patient.observacoesTriagem || 'Sem observacoes de triagem.'}</p>
+                <p><strong>Observações:</strong> {patient.observacoesTriagem || 'Sem observações de triagem.'}</p>
               </CardContent>
             </Card>
           </TabsContent>
 
           <TabsContent value="clinica">
             <Card>
-              <CardHeader><CardTitle className="text-base">Avaliacao Clinica</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-base">Avaliação Clínica</CardTitle></CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <p><strong>Motivo:</strong> {clinicalEvaluation?.motivoAvaliacao || 'Nao informado'}</p>
-                <p><strong>Historico:</strong> {clinicalEvaluation?.historicoClinico || 'Nao informado'}</p>
-                <p><strong>Tipo de cirurgia:</strong> {clinicalEvaluation?.tipoCirurgia || patient.scheduledSurgery || 'Nao informado'}</p>
-                <p><strong>Urgencia:</strong> {clinicalEvaluation?.urgencia || 'Nao informada'}</p>
+                <p><strong>Motivo:</strong> {clinicalEvaluation?.motivoAvaliacao || 'Não informado'}</p>
+                <p><strong>Histórico:</strong> {clinicalEvaluation?.historicoClinico || 'Não informado'}</p>
+                <p><strong>Tipo de cirurgia:</strong> {clinicalEvaluation?.tipoCirurgia || patient.scheduledSurgery || 'Não informado'}</p>
+                <p><strong>Urgência:</strong> {clinicalEvaluation?.urgencia || 'Não informada'}</p>
               </CardContent>
             </Card>
           </TabsContent>
 
           <TabsContent value="cardiologia">
             <Card>
-              <CardHeader><CardTitle className="text-base">Parecer Cardiologico</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-base">Parecer Cardiológico</CardTitle></CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <p><strong>Risco final:</strong> {cardiologyAssessment?.finalRiskLevel || 'Nao informado'}</p>
-                <p><strong>Recomendacao:</strong> {cardiologyAssessment?.recommendation || 'Nao informada'}</p>
-                <p><strong>Controle de danos:</strong> {cardiologyAssessment?.damageControlMeasures || 'Nao informado'}</p>
-                <p><strong>Observacoes:</strong> {cardiologyAssessment?.notes || 'Sem observacoes cardiologicas.'}</p>
+                <p><strong>Risco final:</strong> {cardiologyAssessment?.finalRiskLevel || 'Não informado'}</p>
+                <p><strong>Recomendação:</strong> {cardiologyAssessment?.recommendation || 'Não informada'}</p>
+                <p><strong>Controle de danos:</strong> {cardiologyAssessment?.damageControlMeasures || 'Não informado'}</p>
+                <p><strong>Observações:</strong> {cardiologyAssessment?.notes || 'Sem observações cardiologicas.'}</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -250,9 +250,9 @@ export default function AnestesistaAvaliarPage() {
           <TabsContent value="exames">
             <PatientExamsHistory
               examRequests={examRequests}
-              title="Historico Completo de Exames"
+              title="Histórico Completo de Exames"
               description=""
-              emptyMessage="Este paciente ainda nao possui exames registrados."
+              emptyMessage="Este paciente ainda não possui exames registrados."
             />
           </TabsContent>
         </Tabs>
@@ -266,15 +266,15 @@ export default function AnestesistaAvaliarPage() {
           </CardHeader>
           <CardContent className="grid gap-6 lg:grid-cols-2">
             <div className="space-y-2 lg:col-span-2">
-              <Label>Historico anestesico</Label>
+              <Label>Histórico anestésico</Label>
               <Textarea value={anestheticHistory} onChange={(e) => setAnestheticHistory(e.target.value)} rows={4} />
             </div>
             <div className="space-y-2">
-              <Label>Avaliacao da via aerea</Label>
+              <Label>Avaliação da via aerea</Label>
               <Textarea value={airwayAssessment} onChange={(e) => setAirwayAssessment(e.target.value)} rows={3} />
             </div>
             <div className="space-y-2">
-              <Label>Classificacao ASA</Label>
+              <Label>Classificação ASA</Label>
               <Select value={asaClassification} onValueChange={(value) => setAsaClassification(value as ASAClassification)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Selecione o ASA" />
@@ -302,7 +302,7 @@ export default function AnestesistaAvaliarPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="sim">Apto</SelectItem>
-                  <SelectItem value="nao">Nao apto</SelectItem>
+                  <SelectItem value="nao">Não apto</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -328,13 +328,13 @@ export default function AnestesistaAvaliarPage() {
             </div>
 
             <div className="space-y-2">
-              <Label>Recomendacao final</Label>
+              <Label>Recomendação final</Label>
               <Select value={recommendation} onValueChange={(value) => setRecommendation(value as Recommendation)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Selecione a recomendacao" />
+                  <SelectValue placeholder="Selecione a recomendação" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="aprovar">Encaminhar ao cirurgiao</SelectItem>
+                  <SelectItem value="aprovar">Encaminhar ao cirurgião</SelectItem>
                   <SelectItem value="reavaliar">Pedir complementacao</SelectItem>
                   <SelectItem value="contraindicar">Contraindicar anestesia</SelectItem>
                 </SelectContent>

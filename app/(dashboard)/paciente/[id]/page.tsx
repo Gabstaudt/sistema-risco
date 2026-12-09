@@ -43,7 +43,7 @@ export default function PatientDetailsPage() {
   if (!patient) {
     return (
       <div className="flex items-center justify-center h-96">
-        <p className="text-muted-foreground">Paciente nao encontrado</p>
+        <p className="text-muted-foreground">Paciente não encontrado</p>
       </div>
     )
   }
@@ -75,21 +75,21 @@ export default function PatientDetailsPage() {
   const getActionLabel = (action: string) => {
     const labels: Record<string, string> = {
       'paciente_cadastrado': 'Paciente Cadastrado',
-      'triagem_concluida': 'Triagem Concluida',
+      'triagem_concluida': 'Triagem Concluída',
       'triagem_atualizada': 'Triagem Atualizada',
-      'avaliacao_clinica_concluida': 'Avaliacao Clinica Concluida',
-      'avaliacao_clinica_atualizada': 'Avaliacao Clinica Atualizada',
+      'avaliacao_clinica_concluida': 'Avaliação Clínica Concluída',
+      'avaliacao_clinica_atualizada': 'Avaliação Clínica Atualizada',
       'exames_registrados': 'Exames Registrados',
       'exames_atualizados': 'Exames Atualizados',
-      'avaliacao_cirurgica_concluida': 'Avaliacao Cirurgica Concluida',
-      'avaliacao_cirurgica_atualizada': 'Avaliacao Cirurgica Atualizada',
+      'avaliacao_cirurgica_concluida': 'Avaliação Cirúrgica Concluída',
+      'avaliacao_cirurgica_atualizada': 'Avaliação Cirúrgica Atualizada',
     }
     return labels[action] || action
   }
   
   const getUserName = (userId?: string) => {
     if (!userId) {
-      return 'Nao informado'
+      return 'Não informado'
     }
 
     const foundUser = users.find(u => u.id === userId)
@@ -245,7 +245,7 @@ export default function PatientDetailsPage() {
                 {triageData?.vitalSigns ? (
                   <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
                     <div className="min-w-0 rounded-lg border bg-muted/30 p-3">
-                      <p className="text-sm text-muted-foreground">Pressao</p>
+                      <p className="text-sm text-muted-foreground">Pressão</p>
                       <p className="break-words text-lg font-semibold">{triageData.vitalSigns.bloodPressure || '-'}</p>
                     </div>
                     <div className="min-w-0 rounded-lg border bg-muted/30 p-3">
@@ -275,7 +275,7 @@ export default function PatientDetailsPage() {
                     </div>
                   </div>
                 ) : (
-                  <p className="text-muted-foreground text-sm">Dados nao disponiveis</p>
+                  <p className="text-muted-foreground text-sm">Dados não disponiveis</p>
                 )}
               </CardContent>
             </Card>
@@ -300,15 +300,15 @@ export default function PatientDetailsPage() {
                     <h4 className="font-medium mb-3">Sinais Vitais</h4>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                       <div className="min-w-0 rounded-lg border p-3">
-                        <p className="text-xs text-muted-foreground">Pressao Arterial</p>
+                        <p className="text-xs text-muted-foreground">Pressão Arterial</p>
                         <p className="break-words text-lg font-medium">{triageData.vitalSigns?.bloodPressure || '-'}</p>
                       </div>
                       <div className="min-w-0 rounded-lg border p-3">
-                        <p className="text-xs text-muted-foreground">Freq. Cardiaca</p>
+                        <p className="text-xs text-muted-foreground">Freq. Cardíaca</p>
                         <p className="text-lg font-medium">{triageData.vitalSigns?.heartRate || '-'} bpm</p>
                       </div>
                       <div className="min-w-0 rounded-lg border p-3">
-                        <p className="text-xs text-muted-foreground">Saturacao O2</p>
+                        <p className="text-xs text-muted-foreground">Saturação O2</p>
                         <p className="text-lg font-medium">{triageData.vitalSigns?.oxygenSaturation || '-'}%</p>
                       </div>
                       <div className="min-w-0 rounded-lg border p-3">
@@ -327,22 +327,22 @@ export default function PatientDetailsPage() {
                         <span className="bg-muted px-3 py-1 rounded-full text-sm">Diabetes</span>
                       )}
                       {triageData.comorbidities?.hypertension && (
-                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Hipertensao</span>
+                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Hipertensão</span>
                       )}
                       {triageData.comorbidities?.heartDisease && (
                         <span className="bg-muted px-3 py-1 rounded-full text-sm">Cardiopatia</span>
                       )}
                       {triageData.comorbidities?.respiratoryDisease && (
-                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doenca Respiratoria</span>
+                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doença Respiratoria</span>
                       )}
                       {triageData.comorbidities?.kidneyDisease && (
-                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doenca Renal</span>
+                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doença Renal</span>
                       )}
                       {triageData.comorbidities?.liverDisease && (
-                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doenca Hepatica</span>
+                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doença Hepatica</span>
                       )}
                       {triageData.comorbidities?.neurologicalDisease && (
-                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doenca Neurologica</span>
+                        <span className="bg-muted px-3 py-1 rounded-full text-sm">Doença Neurologica</span>
                       )}
                       {triageData.comorbidities?.obesity && (
                         <span className="bg-muted px-3 py-1 rounded-full text-sm">Obesidade</span>
@@ -365,14 +365,14 @@ export default function PatientDetailsPage() {
                     <>
                       <Separator />
                       <div>
-                        <h4 className="font-medium mb-2">Observacoes</h4>
+                        <h4 className="font-medium mb-2">Observações</h4>
                         <p className="text-muted-foreground">{triageData.notes}</p>
                       </div>
                     </>
                   )}
                 </>
               ) : (
-                <p className="text-muted-foreground">Triagem nao realizada</p>
+                <p className="text-muted-foreground">Triagem não realizada</p>
               )}
             </CardContent>
           </Card>
@@ -403,14 +403,14 @@ export default function PatientDetailsPage() {
                     <>
                       <Separator />
                       <div>
-                        <h4 className="font-medium mb-2">Observacoes Clinicas</h4>
+                        <h4 className="font-medium mb-2">Observações Clínicas</h4>
                         <p className="whitespace-pre-wrap break-words leading-relaxed">{clinicalEval.notes}</p>
                       </div>
                     </>
                   )}
                 </>
               ) : (
-                <p className="text-muted-foreground">Avaliacao clinica nao realizada</p>
+                <p className="text-muted-foreground">Avaliação clínica não realizada</p>
               )}
             </CardContent>
           </Card>
@@ -420,7 +420,7 @@ export default function PatientDetailsPage() {
         {(canViewExams) && (<TabsContent value="exams">
           <PatientExamsHistory
             examRequests={patientExamRequests}
-            description="Historico completo de exames deste prontuario, com resultados, prioridade e leitura do laboratorio."
+            description="Histórico completo de exames deste prontuário, com resultados, prioridade e leitura do laboratório."
             emptyMessage="Nenhum exame solicitado para este paciente."
           />
         </TabsContent>)}
@@ -469,8 +469,8 @@ export default function PatientDetailsPage() {
                             <p className="text-sm">{visit.dischargeAt ? formatDate(visit.dischargeAt) : 'Em acompanhamento'}</p>
                           </div>
                           <div className="md:col-span-2">
-                            <p className="text-xs uppercase tracking-wide text-muted-foreground">Recepcao</p>
-                            <p className="text-sm">{visit.receptionNotes || 'Sem observacoes adicionais.'}</p>
+                            <p className="text-xs uppercase tracking-wide text-muted-foreground">Recepção</p>
+                            <p className="text-sm">{visit.receptionNotes || 'Sem observações adicionais.'}</p>
                           </div>
                         </div>
 
@@ -479,56 +479,56 @@ export default function PatientDetailsPage() {
                             <p className="mb-2 font-medium">Triagem</p>
                             <div className="space-y-2 text-sm text-muted-foreground">
                               <p>Responsavel: {getUserName(visit.triage?.performedBy || '')}</p>
-                              <p>Clinico direcionado: {visit.triage?.assignedClinicianName || 'Nao definido'}</p>
+                              <p>Clinico direcionado: {visit.triage?.assignedClinicianName || 'Não definido'}</p>
                               <p>Prioridade: {visit.triage?.riskClassification ? MANCHESTER_PRIORITIES[visit.triage.riskClassification].label : 'Não classificada'}</p>
                               <p>{visit.triage?.vitalSignsSummary || 'Sem sinais vitais consolidados.'}</p>
-                              <p>{visit.triage?.notes || 'Sem observacoes de triagem.'}</p>
+                              <p>{visit.triage?.notes || 'Sem observações de triagem.'}</p>
                             </div>
                           </div>
 
                           <div className="rounded-lg border p-4">
-                            <p className="mb-2 font-medium">Atendimento Medico</p>
+                            <p className="mb-2 font-medium">Atendimento Médico</p>
                             <div className="space-y-2 text-sm text-muted-foreground">
-                              <p>Clinico: {visit.clinical?.physicianName ? getUserName(visit.clinical.physicianName) : 'Nao informado'}</p>
-                              <p>Hipotese: {visit.clinical?.hypothesis || 'Nao registrada'}</p>
-                              <p>Conduta: {visit.clinical?.conduct || 'Nao registrada'}</p>
-                              <p>{visit.clinical?.notes || 'Sem observacoes clinicas adicionais.'}</p>
+                              <p>Clinico: {visit.clinical?.physicianName ? getUserName(visit.clinical.physicianName) : 'Não informado'}</p>
+                              <p>Hipotese: {visit.clinical?.hypothesis || 'Não registrada'}</p>
+                              <p>Conduta: {visit.clinical?.conduct || 'Não registrada'}</p>
+                              <p>{visit.clinical?.notes || 'Sem observações clínicas adicionais.'}</p>
                             </div>
                           </div>
 
                           <div className="rounded-lg border p-4">
                             <p className="mb-2 font-medium">Cirurgia / Desfecho</p>
                             <div className="space-y-2 text-sm text-muted-foreground">
-                              <p>Cirurgiao: {visit.surgery?.surgeonName ? getUserName(visit.surgery.surgeonName) : 'Nao aplicavel'}</p>
-                              <p>Decisao: {visit.surgery?.decision || 'Sem parecer cirurgico nesta entrada.'}</p>
-                              <p>{visit.surgery?.notes || visit.outcome || 'Sem observacoes cirurgicas.'}</p>
+                              <p>Cirurgiao: {visit.surgery?.surgeonName ? getUserName(visit.surgery.surgeonName) : 'Não aplicavel'}</p>
+                              <p>Decisao: {visit.surgery?.decision || 'Sem parecer cirúrgico nesta entrada.'}</p>
+                              <p>{visit.surgery?.notes || visit.outcome || 'Sem observações cirurgicas.'}</p>
                             </div>
                           </div>
                         </div>
 
                         <div className="grid gap-4 xl:grid-cols-2">
                           <div className="rounded-lg border p-4">
-                            <p className="mb-2 font-medium">Medicacoes e Intervencoes</p>
+                            <p className="mb-2 font-medium">Medicações e Intervenções</p>
                             {visit.medicationsAdministered && visit.medicationsAdministered.length > 0 ? (
                               <div className="space-y-3">
                                 {visit.medicationsAdministered.map((medication, index) => (
                                   <div key={`${visit.id}-med-${index}`} className="rounded-md border bg-muted/30 p-3 text-sm">
                                     <p className="font-medium">{medication.name}</p>
                                     <p className="text-muted-foreground">
-                                      {medication.dose || 'Dose nao informada'} {medication.route ? `| ${medication.route}` : ''}
+                                      {medication.dose || 'Dose não informada'} {medication.route ? `| ${medication.route}` : ''}
                                     </p>
                                     <p className="text-muted-foreground">
-                                      {medication.administeredAt ? formatDate(medication.administeredAt) : 'Horario nao informado'}
+                                      {medication.administeredAt ? formatDate(medication.administeredAt) : 'Horario não informado'}
                                     </p>
                                     <p className="text-muted-foreground">
-                                      Prescrito por: {medication.prescribedBy ? getUserName(medication.prescribedBy) : 'Nao informado'}
+                                      Prescrito por: {medication.prescribedBy ? getUserName(medication.prescribedBy) : 'Não informado'}
                                     </p>
                                     {medication.notes && <p className="text-muted-foreground">{medication.notes}</p>}
                                   </div>
                                 ))}
                               </div>
                             ) : (
-                              <p className="text-sm text-muted-foreground">Nenhuma medicacao registrada nesta passagem.</p>
+                              <p className="text-sm text-muted-foreground">Nenhuma medicação registrada nesta passagem.</p>
                             )}
                           </div>
 

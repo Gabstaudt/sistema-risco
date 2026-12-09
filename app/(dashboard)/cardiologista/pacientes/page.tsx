@@ -66,7 +66,7 @@ export default function CardiologistaPacientesPage() {
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   className="h-11 pl-10"
-                  placeholder="Buscar por nome, prontuario ou CPF..."
+                  placeholder="Buscar por nome, prontuário ou CPF..."
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                 />
@@ -107,13 +107,13 @@ export default function CardiologistaPacientesPage() {
                 <Table className="min-w-[760px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Prontuario</TableHead>
+                      <TableHead>Prontuário</TableHead>
                       <TableHead>Paciente</TableHead>
                       <TableHead>Idade</TableHead>
                       <TableHead>Entrada</TableHead>
                       <TableHead>Prioridade</TableHead>
                       <TableHead>Status</TableHead>
-                      <TableHead className="text-right">Acoes</TableHead>
+                      <TableHead className="text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

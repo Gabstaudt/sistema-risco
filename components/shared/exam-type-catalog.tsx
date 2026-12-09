@@ -17,7 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Plus, Search, FlaskConical } from 'lucide-react'
 
-const EXAM_CATEGORIES = ['Hematologia', 'Laboratorial', 'Imagem', 'Cardiologia', 'Cardiologico', 'Pneumologia', 'Especialidade', 'Outros']
+const EXAM_CATEGORIES = ['Hematologia', 'Laboratorial', 'Imagem', 'Cardiologia', 'Cardiológico', 'Pneumologia', 'Especialidade', 'Outros']
 
 export function ExamTypeCatalog({embedded=false}:{embedded?:boolean}) {
   const Heading=embedded?'h2':'h1'
@@ -150,17 +150,17 @@ export function ExamTypeCatalog({embedded=false}:{embedded?:boolean}) {
                   {canConfigure && <fieldset className="space-y-3 rounded-lg border p-3"><legend className="px-1 font-medium">Faixas etárias · anos completos</legend>{ageRanges.map((range,index)=><div key={range.id} className="grid gap-2 rounded-md border p-3 sm:grid-cols-2"><Label className="space-y-1">Nome da faixa<Input aria-label={`Nome da faixa ${index+1}`} value={range.name} onChange={event=>setAgeRanges(previous=>previous.map(item=>item.id===range.id?{...item,name:event.target.value}:item))}/></Label><div className="flex items-end"><Button type="button" variant="outline" onClick={()=>setAgeRanges(previous=>previous.filter(item=>item.id!==range.id))}>Remover faixa {index+1}</Button></div><Label className="space-y-1">Idade mínima<Input aria-label={`Idade mínima da faixa ${index+1}`} type="number" min="0" step="1" required value={range.minYears} onChange={event=>setAgeRanges(previous=>previous.map(item=>item.id===range.id?{...item,minYears:event.target.value===''?NaN:Number(event.target.value)}:item))}/></Label><Label className="space-y-1">Idade máxima (opcional)<Input aria-label={`Idade máxima da faixa ${index+1}`} type="number" min="0" step="1" value={range.maxYears??''} onChange={event=>setAgeRanges(previous=>previous.map(item=>item.id===range.id?{...item,maxYears:event.target.value===''?undefined:Number(event.target.value)}:item))}/></Label><Label className="space-y-1 sm:col-span-2">Referência da faixa<Textarea aria-label={`Referência da faixa ${index+1}`} value={range.reference} onChange={event=>setAgeRanges(previous=>previous.map(item=>item.id===range.id?{...item,reference:event.target.value}:item))}/></Label></div>)}<Button type="button" variant="outline" onClick={()=>setAgeRanges(previous=>[...previous,{id:crypto.randomUUID(),name:'',minYears:0,reference:''}])}>Adicionar faixa etária</Button></fieldset>}
                   {error && <p role="alert" className="text-destructive">{error}</p>}
                   <div className="space-y-2">
-                    <Label htmlFor="description">Descricao</Label>
+                    <Label htmlFor="description">Descrição</Label>
                     <Textarea
                       id="description"
-                      placeholder="Descricao do exame e indicacoes"
+                      placeholder="Descrição do exame e indicações"
                       value={formData.description}
                       onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
                       rows={3}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="valueReference">Valores de Referencia</Label>
+                    <Label htmlFor="valueReference">Valores de Referência</Label>
                     <Textarea
                       id="valueReference"
                       placeholder="Ex: Hemoglobina: 12-16 g/dL"
@@ -217,7 +217,7 @@ export function ExamTypeCatalog({embedded=false}:{embedded?:boolean}) {
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Buscar por nome ou descricao..."
+                  placeholder="Buscar por nome ou descrição..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="pl-10"
@@ -245,8 +245,8 @@ export function ExamTypeCatalog({embedded=false}:{embedded?:boolean}) {
                     <TableRow>
                       <TableHead className="w-[220px]">Nome do Exame</TableHead>
                       <TableHead className="w-[160px]">Categoria</TableHead>
-                      <TableHead className="min-w-[220px]">Descricao</TableHead>
-                      <TableHead className="min-w-[220px]">Valores de Referencia</TableHead><TableHead>Situação</TableHead><TableHead>Ações</TableHead>
+                      <TableHead className="min-w-[220px]">Descrição</TableHead>
+                      <TableHead className="min-w-[220px]">Valores de Referência</TableHead><TableHead>Situação</TableHead><TableHead>Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

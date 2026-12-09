@@ -58,7 +58,7 @@ export default function AnestesistaFilaPage() {
 
   return (
     <>
-      <Header breadcrumbs={[{ label: 'Aguardando Avaliacao' }]} />
+      <Header breadcrumbs={[{ label: 'Aguardando Avaliação' }]} />
       <div className="min-h-[calc(100svh-4rem)] min-w-0 flex-1 w-full space-y-6 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold text-foreground">Fila da Anestesia</h1>
@@ -97,7 +97,7 @@ export default function AnestesistaFilaPage() {
                           Entrada as {formatTime(patient.dataEntrada)}
                         </span>
                         <span>Tempo em espera: {getWaitingTime(patient.dataEntrada)}</span>
-                        <span>Cardiologista: {patient.clinicalAssignedCardiologistName || 'Nao informado'}</span>
+                        <span>Cardiologista: {patient.clinicalAssignedCardiologistName || 'Não informado'}</span>
                       </div>
                     </div>
                   </div>

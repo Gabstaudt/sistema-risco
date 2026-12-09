@@ -74,14 +74,14 @@ export default function LoginPage() {
   }
 
   const demoCredentials = [
-    { role: 'Recepcao', email: 'recepcao@hospital.com' },
+    { role: 'Recepção', email: 'recepcao@hospital.com' },
     { role: 'Triagem', email: 'triagem@hospital.com' },
-    { role: 'Clinico', email: 'clinico@hospital.com' },
+    { role: 'Clínico', email: 'clinico@hospital.com' },
     ...(users.some(user=>user.email==='enfermaria@hospital.com'&&user.active)?[{role:'Enfermaria',email:'enfermaria@hospital.com'}]:[]),
-    { role: 'Laboratorio', email: 'laboratorio@hospital.com' },
+    { role: 'Laboratório', email: 'laboratorio@hospital.com' },
     { role: 'Cardiologista', email: 'cardiologista@hospital.com' },
     { role: 'Anestesista', email: 'anestesista@hospital.com' },
-    { role: 'Cirurgiao', email: 'cirurgiao@hospital.com' },
+    { role: 'Cirurgião', email: 'cirurgiao@hospital.com' },
     { role: 'Admin', email: 'admin@hospital.com' },
   ]
 

@@ -1,5 +1,4 @@
 'use client'
-import { hasUserPermission } from '@/lib/permissions'
 
 import { useParams, useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
@@ -77,7 +76,7 @@ export default function ClinicoAvaliarPage() {
   if (!patient) {
     return (
       <div className="flex items-center justify-center h-96">
-        <p className="text-muted-foreground">Paciente nao encontrado</p>
+        <p className="text-muted-foreground">Paciente não encontrado</p>
       </div>
     )
   }
@@ -135,7 +134,7 @@ export default function ClinicoAvaliarPage() {
       patientId,
       details: complete 
         ? `Avaliação clínica concluída. Tipo de lesão: ${lesionType.trim() || 'Não informado'}. Exames solicitados: ${newExamIds.length}. Risco cirúrgico: ${assessmentDraft.requestRisk ? 'solicitado' : 'não solicitado'}. Avaliações: ${assessmentDraft.targets.join(', ') || 'nenhuma'}`
-        : 'Dados de avaliacao clinica atualizados',
+        : 'Dados de avaliação clínica atualizados',
     })
     
     setTimeout(() => {
@@ -154,7 +153,7 @@ export default function ClinicoAvaliarPage() {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="min-w-0 flex-1">
-          <h1 className="text-xl font-semibold text-foreground sm:text-2xl">Avaliacao Clinica</h1>
+          <h1 className="text-xl font-semibold text-foreground sm:text-2xl">Avaliação Clínica</h1>
           <p className="text-sm text-muted-foreground sm:text-base">Avaliação clínica, exames e solicitações de avaliação especializada</p>
         </div>
         <div className="self-start sm:self-auto">
@@ -190,7 +189,7 @@ export default function ClinicoAvaliarPage() {
           <CardContent className="pt-0">
             <div className="grid gap-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
               <div className="min-w-0">
-                <span className="text-muted-foreground">Prontuario:</span>{' '}
+                <span className="text-muted-foreground">Prontuário:</span>{' '}
                 <span className="font-medium">{patient.prontuario}</span>
               </div>
               <div className="min-w-0">
@@ -199,18 +198,18 @@ export default function ClinicoAvaliarPage() {
               </div>
               <div className="min-w-0">
                 <span className="text-muted-foreground">Tipo sanguineo:</span>{' '}
-                <span className="font-medium">{bloodType || patient.bloodType || 'Nao informado'}</span>
+                <span className="font-medium">{bloodType || patient.bloodType || 'Não informado'}</span>
               </div>
               <div className="min-w-0">
                 <span className="text-muted-foreground">Telefone:</span>{' '}
-                <span className="font-medium">{patient.telefone || 'Nao informado'}</span>
+                <span className="font-medium">{patient.telefone || 'Não informado'}</span>
               </div>
               <div className="min-w-0">
                 <span className="text-muted-foreground">Unidade:</span>{' '}
-                <span className="font-medium">{patient.unidade || 'Nao informada'}</span>
+                <span className="font-medium">{patient.unidade || 'Não informada'}</span>
               </div>
               <div className="min-w-0">
-                <span className="text-muted-foreground">Pressao:</span>{' '}
+                <span className="text-muted-foreground">Pressão:</span>{' '}
                 <span className="break-words font-medium">{patient.triageData.vitalSigns?.bloodPressure || '-'}</span>
               </div>
               <div className="min-w-0">
@@ -310,7 +309,7 @@ export default function ClinicoAvaliarPage() {
       
           <Card>
             <CardHeader>
-              <CardTitle>Solicitacao de Exames</CardTitle>
+              <CardTitle>Solicitação de Exames</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -366,9 +365,9 @@ export default function ClinicoAvaliarPage() {
 
       <PatientExamsHistory
         examRequests={patientExamRequests}
-        title="Historico de Exames do Paciente"
+        title="Histórico de Exames do Paciente"
         description=""
-        emptyMessage="Este paciente ainda nao possui exames registrados."
+        emptyMessage="Este paciente ainda não possui exames registrados."
       />
 
       <MedicationOrders patientId={patient.id} prescribe />
@@ -386,7 +385,7 @@ export default function ClinicoAvaliarPage() {
         <CardContent>
           <Textarea
               className="min-h-28 text-base md:text-base"
-            placeholder="Adicione observacoes clinicas relevantes, recomendacoes e consideracoes..."
+            placeholder="Adicione observações clínicas relevantes, recomendações e consideracoes..."
             value={clinicalNotes}
             onChange={e => setClinicalNotes(e.target.value)}
             rows={4}

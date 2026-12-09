@@ -17,7 +17,7 @@ export default function BlankAttendance(){
  .blank-notes h2{font-size:10pt;font-weight:600;line-height:1.3}
  .blank-writing{height:24mm;border-bottom:1px solid #94a3b8}
  .blank-signature{padding-top:5mm;text-align:center;font-size:9pt}
- @media print{
+ @média print{
   @page{size:A4 portrait;margin:12mm}
   [data-slot="sidebar"],[data-slot="sidebar-container"],[data-slot="sidebar-gap"],header,.print-actions{display:none!important}
   html,body{display:block!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;background:white!important}

@@ -8,7 +8,7 @@ import {wardDemoMedications} from './data/ward'
 import {consultation,medicalTransfer,assertMedicalCare,type ConsultationRecord,type TransferDraft} from './medical-care'
 
 import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react'
-import { Patient, PatientStatus, Priority, VitalSigns, ClinicalEvaluation, SurgicalEvaluation, AuditLog, AuditAction, ExamRequest, ExamType, ExamStatus, MedicationOrder, MedicalDocument } from './types'
+import { Patient, PatientStatus, VitalSigns, ClinicalEvaluation, SurgicalEvaluation, AuditLog, AuditAction, ExamRequest, ExamType, ExamStatus, MedicationOrder, MedicalDocument } from './types'
 import { patients as initialPatients, examRequests as initialExamRequests, hydratePatient } from './data/patients'
 import { examTypes as initialExamTypes } from './data/exams'
 import { auditLogs as initialAuditLogs } from './data/audit'
@@ -601,7 +601,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     addAuditLog({
       patientId: id,
       action: 'avaliacao_clinica',
-      description: `Avaliacao clinica realizada. Hipotese: ${evaluation.hipoteseDiagnostica}`,
+      description: `Avaliação clínica realizada. Hipótese: ${evaluation.hipoteseDiagnostica}`,
     })
   }, [updatePatient, addAuditLog])
 

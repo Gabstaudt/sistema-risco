@@ -63,8 +63,8 @@ export default function ClinicoPacientesPage() {
       <Header breadcrumbs={[{ label: 'Pacientes' }]} />
       <div className="flex-1 w-full min-w-0 space-y-6 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl font-bold text-foreground">Pacientes do Clinico</h1>
-          <p className="text-muted-foreground">Visualize, filtre e acesse rapidamente as avaliacoes clinicas.</p>
+          <h1 className="text-2xl font-bold text-foreground">Pacientes do Clínico</h1>
+          <p className="text-muted-foreground">Visualize, filtre e acesse rapidamente as avaliações clínicas.</p>
         </div>
 
         <Card>

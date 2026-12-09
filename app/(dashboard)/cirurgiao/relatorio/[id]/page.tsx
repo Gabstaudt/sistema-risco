@@ -2,22 +2,21 @@
 
 import { useParams, useRouter } from 'next/navigation'
 import { useData } from '@/lib/data-context'
-import { useAuth } from '@/lib/auth'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { StatusBadge, RiskBadge } from '@/components/shared/badges'
-import { ArrowLeft, Printer, Download, FileText, CheckCircle, AlertTriangle, XCircle, Heart, Activity, Stethoscope, Calendar, User } from 'lucide-react'
+import { RiskBadge } from '@/components/shared/badges'
+import { ArrowLeft, Printer, CheckCircle, AlertTriangle, XCircle, Activity, Stethoscope, User } from 'lucide-react'
 import Link from 'next/link'
 import { BrandLogo } from '@/components/shared/brand-logo'
-import { RISK_LABELS, STATUS_LABELS, ASAScore } from '@/lib/types'
+import { RISK_LABELS, ASAScore } from '@/lib/types'
 
 const ASA_DESCRIPTIONS: Record<ASAScore, string> = {
-  1: 'Paciente saudavel',
-  2: 'Doenca sistemica leve',
-  3: 'Doenca sistemica grave',
-  4: 'Doenca sistemica grave com risco de vida',
+  1: 'Paciente saudável',
+  2: 'Doença sistêmica leve',
+  3: 'Doença sistêmica grave',
+  4: 'Doença sistêmica grave com risco de vida',
   5: 'Paciente moribundo',
   6: 'Morte cerebral declarada'
 }
@@ -25,17 +24,15 @@ const ASA_DESCRIPTIONS: Record<ASAScore, string> = {
 export default function RelatorioPage() {
   const params = useParams()
   const router = useRouter()
-  const { user } = useAuth()
-  const { getPatient, getExamRequestsByPatient, getAuditLogsByPatient } = useData()
+  const { getPatient, getExamRequestsByPatient } = useData()
   
   const patient = getPatient(params.id as string)
   const exams = getExamRequestsByPatient(params.id as string)
-  const auditLogs = getAuditLogsByPatient(params.id as string)
   
   if (!patient) {
     return (
       <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
-        <p className="text-muted-foreground">Paciente nao encontrado</p>
+        <p className="text-muted-foreground">Paciente não encontrado</p>
         <Button asChild>
           <Link href="/cirurgiao">Voltar ao Dashboard</Link>
         </Button>
@@ -114,7 +111,7 @@ export default function RelatorioPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Relatorio de Avaliacao</h1>
+            <h1 className="text-2xl font-bold text-foreground">Relatório de Avaliação</h1>
             <p className="text-muted-foreground">Avaliação cirúrgica pré-operatória</p>
           </div>
         </div>
@@ -158,7 +155,7 @@ export default function RelatorioPage() {
               <p className="font-medium">{patient.nomeCompleto}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Prontuario</p>
+              <p className="text-sm text-muted-foreground">Prontuário</p>
               <p className="font-medium font-mono">{patient.prontuario}</p>
             </div>
             <div>
@@ -255,13 +252,13 @@ export default function RelatorioPage() {
                 <p className="font-medium">{evaluation.especialidade}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Porte Cirurgico</p>
+                <p className="text-sm text-muted-foreground">Porte Cirúrgico</p>
                 <Badge variant="outline" className="mt-1">
                   {evaluation.porteCirurgico ? evaluation.porteCirurgico.charAt(0).toUpperCase() + evaluation.porteCirurgico.slice(1) : 'Não informado'}
                 </Badge>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Urgencia</p>
+                <p className="text-sm text-muted-foreground">Urgência</p>
                 <Badge variant="outline" className="mt-1">
                   {evaluation.urgencia ? evaluation.urgencia.charAt(0).toUpperCase() + evaluation.urgencia.slice(1) : 'Não informada'}
                 </Badge>
@@ -276,7 +273,7 @@ export default function RelatorioPage() {
               <>
                 <Separator className="my-4" />
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Observacoes do Cirurgiao</p>
+                  <p className="text-sm text-muted-foreground mb-2">Observações do Cirurgião</p>
                   <p className="text-sm bg-muted p-3 rounded-lg">{evaluation.observacoesCirurgiao}</p>
                 </div>
               </>
@@ -295,17 +292,17 @@ export default function RelatorioPage() {
           <CardContent>
             <div className="grid gap-4 md:grid-cols-4">
               <div className="p-3 rounded-lg bg-muted/50 text-center">
-                <p className="text-sm text-muted-foreground">Pressao Arterial</p>
+                <p className="text-sm text-muted-foreground">Pressão Arterial</p>
                 <p className="text-xl font-bold">{vitalSigns.pressaoSistolica}/{vitalSigns.pressaoDiastolica}</p>
                 <p className="text-xs text-muted-foreground">mmHg</p>
               </div>
               <div className="p-3 rounded-lg bg-muted/50 text-center">
-                <p className="text-sm text-muted-foreground">Freq. Cardiaca</p>
+                <p className="text-sm text-muted-foreground">Freq. Cardíaca</p>
                 <p className="text-xl font-bold">{vitalSigns.frequenciaCardiaca}</p>
                 <p className="text-xs text-muted-foreground">bpm</p>
               </div>
               <div className="p-3 rounded-lg bg-muted/50 text-center">
-                <p className="text-sm text-muted-foreground">Saturacao</p>
+                <p className="text-sm text-muted-foreground">Saturação</p>
                 <p className="text-xl font-bold">{vitalSigns.saturacao}%</p>
                 <p className="text-xs text-muted-foreground">SpO2</p>
               </div>
@@ -328,7 +325,7 @@ export default function RelatorioPage() {
           <CardContent>
             <div className="flex flex-wrap gap-2">
               {clinicalEval.comorbidades.hipertensao && (
-                <Badge variant="secondary">Hipertensao</Badge>
+                <Badge variant="secondary">Hipertensão</Badge>
               )}
               {clinicalEval.comorbidades.diabetes && (
                 <Badge variant="secondary">Diabetes</Badge>
@@ -337,13 +334,13 @@ export default function RelatorioPage() {
                 <Badge variant="secondary">Cardiopatia</Badge>
               )}
               {clinicalEval.comorbidades.avcPrevio && (
-                <Badge variant="secondary">AVC Previo</Badge>
+                <Badge variant="secondary">AVC Prévio</Badge>
               )}
               {clinicalEval.comorbidades.dpoc && (
                 <Badge variant="secondary">DPOC</Badge>
               )}
               {clinicalEval.comorbidades.doencaRenal && (
-                <Badge variant="secondary">Doenca Renal</Badge>
+                <Badge variant="secondary">Doença Renal</Badge>
               )}
               {clinicalEval.comorbidades.tabagismo && (
                 <Badge variant="secondary">Tabagismo</Badge>
@@ -369,7 +366,7 @@ export default function RelatorioPage() {
             
             {(clinicalEval.comorbidades.medicacoes || []).length > 0 && (
               <div className="mt-4">
-                <p className="text-sm font-medium mb-2">Medicacoes em Uso:</p>
+                <p className="text-sm font-medium mb-2">Medicações em Uso:</p>
                 <p className="text-sm text-muted-foreground">
                   {(clinicalEval.comorbidades.medicacoes || []).join(', ')}
                 </p>
@@ -416,7 +413,7 @@ export default function RelatorioPage() {
             <div className="flex flex-col items-center justify-center text-center">
               <Separator className="w-64 mb-2" />
               <p className="font-medium">{evaluation.assinatura}</p>
-              <p className="text-sm text-muted-foreground">Cirurgiao Responsavel</p>
+              <p className="text-sm text-muted-foreground">Cirurgião Responsável</p>
               <p className="text-xs text-muted-foreground mt-1">
                 Avaliado em: {formatDate(evaluation.avaliadoEm)}
               </p>
@@ -428,7 +425,7 @@ export default function RelatorioPage() {
       {/* Footer para impressao */}
       <div className="hidden print:block text-center text-xs text-muted-foreground mt-8 pt-4 border-t">
         <p>Este documento foi gerado eletronicamente pelo sistema MedRisk Pro</p>
-        <p>Documento para fins medicos - Confidencial</p>
+        <p>Documento para fins médicos - Confidencial</p>
       </div>
     </div>
   )

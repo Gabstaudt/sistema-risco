@@ -53,7 +53,7 @@ export default function CirurgiaoPacientesPage() {
       <Header breadcrumbs={[{ label: 'Pacientes' }]} />
       <div className="min-h-[calc(100svh-4rem)] min-w-0 w-full flex-1 space-y-6 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl font-bold text-foreground">Pacientes do Cirurgiao</h1>
+          <h1 className="text-2xl font-bold text-foreground">Pacientes do Cirurgião</h1>
         </div>
 
         <Card>
@@ -66,7 +66,7 @@ export default function CirurgiaoPacientesPage() {
               <div className="relative min-w-0 flex-1">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Buscar por nome, prontuario ou CPF..."
+                  placeholder="Buscar por nome, prontuário ou CPF..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="h-11 pl-10"
@@ -108,13 +108,13 @@ export default function CirurgiaoPacientesPage() {
                 <Table className="min-w-[760px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="whitespace-nowrap">Prontuario</TableHead>
+                      <TableHead className="whitespace-nowrap">Prontuário</TableHead>
                       <TableHead>Paciente</TableHead>
                       <TableHead className="whitespace-nowrap">Idade</TableHead>
                       <TableHead className="whitespace-nowrap">Entrada</TableHead>
                       <TableHead className="whitespace-nowrap">Prioridade</TableHead>
                       <TableHead className="whitespace-nowrap">Status</TableHead>
-                      <TableHead className="text-right whitespace-nowrap">Acoes</TableHead>
+                      <TableHead className="text-right whitespace-nowrap">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
