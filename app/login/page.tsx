@@ -96,9 +96,9 @@ export default function LoginPage() {
       <div className="hidden lg:flex lg:w-1/2 bg-primary relative overflow-hidden">
         <img src="/Logo%20Medrisk/brand/logo/medrisk-simbolo-mono-branco.svg" alt="" aria-hidden="true" className="absolute -bottom-40 -right-40 w-[720px] max-w-none opacity-[0.06]" />
         <div className="relative z-10 flex flex-col justify-center px-12 xl:px-20 text-white">
-          <BrandLogo variant="negative" className="w-[320px] -ml-4 mb-12" />
-          <h1 className="text-4xl xl:text-5xl font-bold leading-tight mb-6 text-balance">Segurança em cada passagem.</h1>
-          <p className="max-w-md text-lg leading-relaxed text-white/80">Cada etapa da jornada, registrada e segura. Precisão e cuidado na avaliação de risco cirúrgico.</p>
+          <BrandLogo variant="negative" className="w-[320px] -ml-4 mb-10" />
+          <h1 className="max-w-xl text-4xl xl:text-5xl font-bold leading-tight mb-5 text-balance">Sistema de Risco Cirúrgico Inteligente</h1>
+          <p className="max-w-md text-xl xl:text-2xl font-medium leading-relaxed text-white/75">Segurança em cada passagem.</p>
         </div>
         <div className="absolute bottom-10 left-12 xl:left-20 z-10 flex items-center gap-6 rounded-2xl bg-white/95 px-6 py-3 shadow-lg shadow-black/10">
           <InstitutionalLogos />
@@ -109,7 +109,11 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-card">
         <div className="w-full max-w-md">
           <div className="lg:hidden flex justify-center mb-8">
-            <BrandLogo className="w-[260px]" />
+            <div className="flex flex-col items-center text-center">
+              <BrandLogo className="w-[260px]" />
+              <p className="mt-3 text-base font-semibold text-foreground">Sistema de Risco Cirúrgico Inteligente</p>
+              <p className="text-sm text-muted-foreground">Segurança em cada passagem.</p>
+            </div>
           </div>
 
           <Card className="border shadow-sm">
