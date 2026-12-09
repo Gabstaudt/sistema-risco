@@ -1,3 +1,4 @@
+import type { ScoreRiskLevel } from '@/lib/types'
 import { ASAClassification, ExamType } from '../types'
 
 const seedExamTypes: ExamType[] = [
@@ -190,8 +191,13 @@ export function calculateRCRI(criteria: string[]) {
     score === 1 ? '6,0%' :
     score === 2 ? '10,1%' : '15%+'
 
-  return { score, riskPercentage }
+  // Pontos de corte: 0–1 baixo, 2 moderado (risco elevado segundo ACC/AHA), ≥3 alto.
+  const level: ScoreRiskLevel = score <= 1 ? 'baixo' : score === 2 ? 'moderado' : 'alto'
+
+  return { score, riskPercentage, level }
 }
+
+export const RCRI_LEVEL_RULE = '0–1 ponto: baixo · 2 pontos: moderado · ≥3 pontos: alto'
 
 export const VSGCRI_FACTORS = [
   { id: 'age_75', name: 'Idade >= 75 anos', description: 'Faixa etaria de maior risco.', points: 2 },
@@ -213,5 +219,10 @@ export function calculateVSGCRI(factors: string[]) {
     score <= 4 ? 'Classe II' :
     score <= 6 ? 'Classe III' : 'Classe IV'
 
-  return { score, riskClass }
+  // Pontos de corte: Classe I baixo, Classe II moderado, Classes III–IV alto.
+  const level: ScoreRiskLevel = score <= 2 ? 'baixo' : score <= 4 ? 'moderado' : 'alto'
+
+  return { score, riskClass, level }
 }
+
+export const VSGCRI_LEVEL_RULE = '0–2 pontos (Classe I): baixo · 3–4 (Classe II): moderado · ≥5 (Classes III–IV): alto'

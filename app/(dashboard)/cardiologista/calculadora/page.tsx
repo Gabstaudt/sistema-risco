@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useAuth } from '@/lib/auth'
 import { Header } from '@/components/layout/header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -10,17 +12,49 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useData } from '@/lib/data-context'
-import { RCRI_CRITERIA, VSGCRI_FACTORS, calculateRCRI, calculateVSGCRI } from '@/lib/data/exams'
+import { RCRI_CRITERIA, RCRI_LEVEL_RULE, VSGCRI_FACTORS, VSGCRI_LEVEL_RULE, calculateRCRI, calculateVSGCRI } from '@/lib/data/exams'
 import { CardiologyRiskScores, getCardiologyScores } from '@/components/shared/cardiology-risk-scores'
-import { ASABadge } from '@/components/shared/badges'
+import { ASABadge, RiskLevelBadge } from '@/components/shared/badges'
 
 export default function CardiologistaCalculadoraPage() {
-  const { patients } = useData()
+  const { patients, updatePatient, addAuditLog } = useData()
+  const { hasPermission } = useAuth()
+  const router = useRouter()
   const [patientId, setPatientId] = useState('none')
   const [rcriCriteria, setRcriCriteria] = useState<string[]>([])
   const [vsgFactors, setVsgFactors] = useState<string[]>([])
-  const [result, setResult] = useState<{ rcri?: number; vsg?: number }>({})
+  const [result, setResult] = useState<{ rcri?: ReturnType<typeof calculateRCRI>; vsg?: ReturnType<typeof calculateVSGCRI> }>({})
   const patient = patients.find(item => item.id === patientId)
+  const assessmentCompleted = Boolean(patient?.cardiologyAssessment?.completedAt)
+  const canApply = Boolean(patient && hasPermission('classify_cardiac_risk') && !assessmentCompleted)
+
+  function applyToAssessment(kind: 'rcri' | 'vsg') {
+    if (!patient || !canApply) return
+    const now = new Date().toISOString()
+    const score = kind === 'rcri'
+      ? result.rcri && { key: 'rcri' as const, label: 'RCRI', value: { result: String(result.rcri.score), interpretation: result.rcri.riskPercentage, level: result.rcri.level } }
+      : result.vsg && { key: 'vsgcri' as const, label: 'VSG-CRI', value: { result: String(result.vsg.score), interpretation: result.vsg.riskClass, level: result.vsg.level } }
+    if (!score) return
+    updatePatient(patient.id, {
+      cardiologyAssessment: {
+        ...patient.cardiologyAssessment,
+        riskScores: { ...getCardiologyScores(patient), [score.key]: score.value },
+      },
+      updatedAt: now,
+    })
+    addAuditLog({
+      action: 'calculo_score',
+      patientId: patient.id,
+      details: `${score.label} calculado na calculadora e levado para a avaliação: ${score.value.result} ponto(s), risco ${score.value.level}.`,
+    })
+    router.push(`/cardiologista/avaliar/${patient.id}`)
+  }
+
+  function applyButton(kind: 'rcri' | 'vsg') {
+    if (!patient) return null
+    return <Button variant="outline" className="h-12" disabled={!canApply} title={assessmentCompleted ? 'A avaliação cardiológica deste paciente já foi concluída.' : undefined} onClick={() => applyToAssessment(kind)}>Usar na avaliação</Button>
+  }
+
   function reset() {
     setRcriCriteria([])
     setVsgFactors([])
@@ -58,7 +92,10 @@ export default function CardiologistaCalculadoraPage() {
               <Label htmlFor={`rcri-${criterion.id}`} className="flex-1 cursor-pointer leading-relaxed">{criterion.name}<span className="mt-1 block text-xs font-normal text-muted-foreground">{criterion.description}</span></Label>
               <span className="text-sm text-muted-foreground">+1</span>
             </div>)}</div>
-            <div className="flex flex-wrap items-center gap-4"><Button className="h-12" onClick={() => setResult(current => ({ ...current, rcri: calculateRCRI(rcriCriteria).score }))}>Calcular RCRI</Button>{result.rcri !== undefined && <output className="text-lg font-semibold" aria-live="polite">RCRI: {result.rcri} ponto(s)</output>}</div>
+            <div className="flex flex-wrap items-center gap-4"><Button className="h-12" onClick={() => setResult(current => ({ ...current, rcri: calculateRCRI(rcriCriteria) }))}>Calcular RCRI</Button>{result.rcri && <output className="flex flex-wrap items-center gap-2 text-lg font-semibold" aria-live="polite">RCRI: {result.rcri.score} ponto(s) · {result.rcri.riskPercentage}<RiskLevelBadge level={result.rcri.level} className="text-sm" /></output>}{result.rcri && applyButton('rcri')}</div>
+            <p className="text-xs text-muted-foreground">Classificação: {RCRI_LEVEL_RULE}</p>
+            {result.rcri && !patient && <p className="text-xs text-muted-foreground">Selecione um paciente acima para levar o resultado à avaliação.</p>}
+            {result.rcri && assessmentCompleted && <p className="text-xs text-muted-foreground">A avaliação cardiológica deste paciente já foi concluída e não pode receber novos escores.</p>}
           </CardContent>
         </Card></TabsContent>
         <TabsContent value="vsg"><Card>
@@ -68,7 +105,10 @@ export default function CardiologistaCalculadoraPage() {
               <Checkbox id={`vsg-${factor.id}`} checked={vsgFactors.includes(factor.id)} onCheckedChange={checked => { setVsgFactors(current => checked ? [...current, factor.id] : current.filter(id => id !== factor.id)); setResult(current => ({ ...current, vsg: undefined })) }} />
               <Label htmlFor={`vsg-${factor.id}`} className="flex-1 cursor-pointer leading-relaxed">{factor.name}</Label><span className="text-sm text-muted-foreground">+{factor.points}</span>
             </div>)}</div>
-            <div className="flex flex-wrap items-center gap-4"><Button className="h-12" onClick={() => setResult(current => ({ ...current, vsg: calculateVSGCRI(vsgFactors).score }))}>Calcular VSG-CRI</Button>{result.vsg !== undefined && <output className="text-lg font-semibold" aria-live="polite">VSG-CRI: {result.vsg} ponto(s)</output>}</div>
+            <div className="flex flex-wrap items-center gap-4"><Button className="h-12" onClick={() => setResult(current => ({ ...current, vsg: calculateVSGCRI(vsgFactors) }))}>Calcular VSG-CRI</Button>{result.vsg && <output className="flex flex-wrap items-center gap-2 text-lg font-semibold" aria-live="polite">VSG-CRI: {result.vsg.score} ponto(s) · {result.vsg.riskClass}<RiskLevelBadge level={result.vsg.level} className="text-sm" /></output>}{result.vsg && applyButton('vsg')}</div>
+            <p className="text-xs text-muted-foreground">Classificação: {VSGCRI_LEVEL_RULE}</p>
+            {result.vsg && !patient && <p className="text-xs text-muted-foreground">Selecione um paciente acima para levar o resultado à avaliação.</p>}
+            {result.vsg && assessmentCompleted && <p className="text-xs text-muted-foreground">A avaliação cardiológica deste paciente já foi concluída e não pode receber novos escores.</p>}
           </CardContent>
         </Card></TabsContent>
       </Tabs>

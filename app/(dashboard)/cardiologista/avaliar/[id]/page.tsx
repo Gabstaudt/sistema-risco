@@ -84,10 +84,12 @@ export default function CardiologistaAvaliarPage() {
     router.push('/cardiologista')
   }
 
+  const isAcpHighRisk = riskScores.acp?.level === 'alto' || riskScores.acp?.interpretation === 'Alto risco'
+
   const handleSave = async (complete: boolean) => {
     if (!user || !hasPermission('classify_cardiac_risk') || isSaving) return
     setSaveError('')
-    if (complete && riskScores.acp?.interpretation === 'Alto risco' && !specialistReferral.trim()) {
+    if (complete && isAcpHighRisk && !specialistReferral.trim()) {
       setSaveError('Registre o encaminhamento especializado ou o suporte de maior complexidade para o ACP de alto risco.')
       return
     }
@@ -185,7 +187,7 @@ export default function CardiologistaAvaliarPage() {
         </Card>
 
         <CardiologyRiskScores value={riskScores} onChange={setRiskScores} />
-        {riskScores.acp?.interpretation === 'Alto risco' && <Card><CardHeader><CardTitle>Encaminhamento — ACP alto risco</CardTitle></CardHeader><CardContent className="space-y-2"><Label htmlFor="cardio-specialist-referral">Parecer especializado / suporte de maior complexidade *</Label><Textarea id="cardio-specialist-referral" value={specialistReferral} onChange={event => setSpecialistReferral(event.target.value)} rows={3} /></CardContent></Card>}
+        {isAcpHighRisk && <Card><CardHeader><CardTitle>Encaminhamento — ACP alto risco</CardTitle></CardHeader><CardContent className="space-y-2"><Label htmlFor="cardio-specialist-referral">Parecer especializado / suporte de maior complexidade *</Label><Textarea id="cardio-specialist-referral" value={specialistReferral} onChange={event => setSpecialistReferral(event.target.value)} rows={3} /></CardContent></Card>}
         {saveError && <p role="alert" className="rounded-lg border border-destructive p-4 text-destructive">{saveError}</p>}
 
         <CareStartTracker patientId={patientId} />
